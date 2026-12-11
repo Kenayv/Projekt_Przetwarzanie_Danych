@@ -1,13 +1,38 @@
 :root {
+    /* Podstawowa paleta monochromatyczna */
     --ink: #171717;
-    --muted: #626773;
-    --line: #e9e9ed;
-    --violet: #eee7fb;
-    --mint: #edf6f1;
-    --rose: #fcf0f1;
-    --paper: #fff;
+    --ink-hover: #303030;
+    --muted: #666666;
+    --muted-dark: #555555;
+    --subtle: #929292;
+    --line: #e8e8e8;
+    --line-soft: #eeeeee;
+    --line-strong: #cccccc;
+    --paper: #ffffff;
+    --paper-translucent: rgba(255, 255, 255, 0.94);
+    --surface: #fafafa;
+    --surface-soft: #f7f7f7;
+    --surface-medium: #f3f3f3;
+    --surface-raised: #ffffff;
+    --surface-hover: #ededed;
+    --highlight: #e8e8e8;
+    --number-bg: #eeeeee;
+    --number-bg-alt: #e5e5e5;
+    --number-bg-third: #f0f0f0;
+    --section-lost: #f7f7f7;
+    --section-found: #f2f2f2;
+    --section-chat: #fafafa;
+    --card-one: #f5f5f5;
+    --card-two: #f0f0f0;
+    --card-three: #f8f8f8;
+    --inverse: #181818;
+    --inverse-text: #ffffff;
+    --inverse-muted: #c8c8c8;
+    --focus: #747474;
+    --image-shadow: rgba(0, 0, 0, 0.06);
     --radius: 24px;
 }
+
 * {
     box-sizing: border-box;
 }
@@ -46,11 +71,12 @@ button {
     margin-inline: auto;
 }
 
+/* Nawigacja */
 .naglowek {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--paper-translucent);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
 }
@@ -92,7 +118,8 @@ button {
     font-size: 14px;
     transition:
         transform 0.2s,
-        background 0.2s;
+        background 0.2s,
+        border-color 0.2s;
     cursor: pointer;
 }
 .btn:hover {
@@ -100,26 +127,30 @@ button {
 }
 .btn-czarny {
     background: var(--ink);
-    color: #fff;
+    color: var(--inverse-text);
 }
 .btn-czarny:hover {
-    background: #333;
+    background: var(--ink-hover);
 }
 .btn-ramka {
-    border-color: #cdd0d5;
-    background: #fff;
+    border-color: var(--line-strong);
+    background: var(--paper);
 }
+.btn-ramka:hover {
+    background: var(--surface-hover);
+}
+/* Pozostawiamy nazwę klasy dla zgodności z HTML. */
 .btn-zielony {
-    background: #477764;
-    color: #fff;
+    background: var(--ink);
+    color: var(--inverse-text);
 }
 .btn-zielony:hover {
-    background: #345f4f;
+    background: var(--ink-hover);
 }
 .menu-btn {
     display: none;
     border: 1px solid var(--line);
-    background: white;
+    background: var(--paper);
     border-radius: 10px;
     width: 43px;
     height: 43px;
@@ -130,6 +161,7 @@ main section {
     scroll-margin-top: 92px;
 }
 
+/* Hero */
 .start {
     padding: 86px 0 75px;
     display: grid;
@@ -143,7 +175,7 @@ main section {
     letter-spacing: 0.14em;
     font-weight: 800;
     text-transform: uppercase;
-    color: #77718a;
+    color: var(--subtle);
     margin-bottom: 16px;
 }
 .start h1 {
@@ -156,8 +188,8 @@ main section {
 .wyroznienie {
     background: linear-gradient(
         transparent 38%,
-        #e9ddfb 38%,
-        #e9ddfb 89%,
+        var(--highlight) 38%,
+        var(--highlight) 89%,
         transparent 89%
     );
     box-decoration-break: clone;
@@ -177,7 +209,7 @@ main section {
 }
 .obrazek-start img {
     width: 100%;
-    filter: drop-shadow(0 8px 16px rgba(34, 38, 45, 0.045));
+    filter: drop-shadow(0 8px 16px var(--image-shadow));
 }
 .tytul {
     font-size: clamp(30px, 3.1vw, 42px);
@@ -192,9 +224,10 @@ main section {
     margin: 0;
 }
 
+/* Jak to działa */
 .jak {
     padding: 42px 40px 46px;
-    background: #f8f8fa;
+    background: var(--surface-soft);
     border-radius: var(--radius);
 }
 .jak .tytul {
@@ -207,8 +240,8 @@ main section {
     gap: 18px;
 }
 .krok {
-    background: #fff;
-    border: 1px solid #f0f0f2;
+    background: var(--surface-raised);
+    border: 1px solid var(--line-soft);
     border-radius: 17px;
     padding: 26px 22px;
     min-height: 173px;
@@ -225,15 +258,15 @@ main section {
     width: 33px;
     height: 33px;
     border-radius: 50%;
-    background: #f0e8fe;
+    background: var(--number-bg);
     font-size: 14px;
     font-weight: 800;
 }
 .krok:nth-child(2) .nr {
-    background: #dff2e8;
+    background: var(--number-bg-alt);
 }
 .krok:nth-child(3) .nr {
-    background: #f9e6e7;
+    background: var(--number-bg-third);
 }
 .znak {
     font-size: 25px;
@@ -250,6 +283,7 @@ main section {
     line-height: 1.6;
 }
 
+/* Zgubione, znalezione i czat */
 .sekcja-info {
     display: grid;
     grid-template-columns: 0.78fr 1.22fr;
@@ -261,14 +295,14 @@ main section {
     overflow: hidden;
 }
 .sekcja-info.zgubione {
-    background: #f8f5fd;
+    background: var(--section-lost);
 }
 .sekcja-info.znalezione {
-    background: #f1f8f4;
+    background: var(--section-found);
     grid-template-columns: 1.12fr 0.88fr;
 }
 .sekcja-info.czat {
-    background: #f8f9fb;
+    background: var(--section-chat);
     margin-top: 24px;
 }
 .tekst-info p {
@@ -284,6 +318,7 @@ main section {
     mix-blend-mode: multiply;
 }
 
+/* Funkcje */
 .funkcje {
     padding: 95px 0 100px;
 }
@@ -306,13 +341,13 @@ main section {
     min-height: 220px;
 }
 .karta:nth-child(1) {
-    background: #f5f0fc;
+    background: var(--card-one);
 }
 .karta:nth-child(2) {
-    background: #f0f8f3;
+    background: var(--card-two);
 }
 .karta:nth-child(3) {
-    background: #fdf1f2;
+    background: var(--card-three);
 }
 .karta .symbol {
     font-size: 30px;
@@ -327,7 +362,7 @@ main section {
 }
 .karta p {
     margin: 0;
-    color: #575c64;
+    color: var(--muted-dark);
     font-size: 14px;
     line-height: 1.65;
 }
@@ -339,9 +374,10 @@ main section {
     border-radius: 16px;
 }
 
+/* Sekcja końcowa */
 .dolna-sekcja {
-    background: #181818;
-    color: #fff;
+    background: var(--inverse);
+    color: var(--inverse-text);
     padding: 46px 50px;
     border-radius: var(--radius);
     display: flex;
@@ -357,15 +393,19 @@ main section {
 }
 .dolna-sekcja p {
     margin: 0;
-    color: #cbcbd1;
+    color: var(--inverse-muted);
     line-height: 1.5;
 }
 .dolna-sekcja .btn {
-    background: #fff;
-    color: #171717;
+    background: var(--paper);
+    color: var(--ink);
     white-space: nowrap;
 }
+.dolna-sekcja .btn:hover {
+    background: var(--surface-hover);
+}
 
+/* Stopka */
 .stopka {
     border-top: 1px solid var(--line);
     padding: 26px 0;
@@ -392,14 +432,15 @@ main section {
     font-size: 13px;
 }
 .prawa {
-    color: #90939b;
+    color: var(--subtle);
     font-size: 12px;
 }
 :focus-visible {
-    outline: 3px solid #8e73d6;
+    outline: 3px solid var(--focus);
     outline-offset: 4px;
 }
 
+/* Responsywność */
 @media (max-width: 850px) {
     .container {
         width: min(100% - 36px, 640px);
@@ -419,7 +460,7 @@ main section {
         right: 0;
         top: 68px;
         padding: 20px 24px 24px;
-        background: #fff;
+        background: var(--paper);
         border-bottom: 1px solid var(--line);
         display: none;
         flex-direction: column;

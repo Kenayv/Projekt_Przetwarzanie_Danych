@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "title": "Zaginął piesek",
+    "category": "pies",
+    "description": "Mały biało-brązowy pies z obrożą.",
+    "type": "zgubione",
+    "date": "20.10.2026",
+    "city": "Warszawa, Żoliborz",
+    "latitude": 52.268,
+    "longitude": 20.993
+  },
+  {
+    "id": 2,
+    "title": "Zgubiony telefon",
+    "category": "telefon",
+    "description": "Smartfon w ciemnym etui.",
+    "type": "zgubione",
+    "date": "19.10.2026",
+    "city": "Warszawa, Powiśle",
+    "latitude": 52.2381,
+    "longitude": 21.0335
+  },
+  {
+    "id": 3,
+    "title": "Zgubiony portfel",
+    "category": "portfel",
+    "description": "Czarny portfel zgubiony przy przystanku.",
+    "type": "zgubione",
+    "date": "19.10.2026",
+    "city": "Warszawa, Wola",
+    "latitude": 52.2348,
+    "longitude": 20.9852
+  },
+  {
+    "id": 4,
+    "title": "Zgubiony plecak",
+    "category": "plecak",
+    "description": "Granatowy plecak z boczną kieszenią.",
+    "type": "zgubione",
+    "date": "18.10.2026",
+    "city": "Warszawa, Ochota",
+    "latitude": 52.2191,
+    "longitude": 20.9761
+  },
+  {
+    "id": 5,
+    "title": "Zgubiony rower",
+    "category": "rower",
+    "description": "Rower miejski z zielonymi detalami.",
+    "type": "zgubione",
+    "date": "18.10.2026",
+    "city": "Warszawa, Mokotów",
+    "latitude": 52.2024,
+    "longitude": 21.0191
+  },
+  {
+    "id": 6,
+    "title": "Zgubiony e-papieros",
+    "category": "epapieros",
+    "description": "Niewielkie urządzenie w fioletowym etui.",
+    "type": "zgubione",
+    "date": "17.10.2026",
+    "city": "Warszawa, Śródmieście",
+    "latitude": 52.2293,
+    "longitude": 21.0122
+  },
+  {
+    "id": 7,
+    "title": "Znaleziona torebka",
+    "category": "torebka",
+    "description": "Mała skórzana torebka znaleziona w parku.",
+    "type": "znalezione",
+    "date": "20.10.2026",
+    "city": "Warszawa, Łazienki",
+    "latitude": 52.2143,
+    "longitude": 21.0354
+  },
+  {
+    "id": 8,
+    "title": "Znalezione kluczyki do auta",
+    "category": "auto",
+    "description": "Kluczyki do samochodu, znalezione przy parkingu.",
+    "type": "znalezione",
+    "date": "19.10.2026",
+    "city": "Warszawa, Praga",
+    "latitude": 52.251,
+    "longitude": 21.047
+  },
+  {
+    "id": 9,
+    "title": "Znalezione rolki",
+    "category": "rolki",
+    "description": "Biało-różowe rolki w torbie sportowej.",
+    "type": "znalezione",
+    "date": "19.10.2026",
+    "city": "Warszawa, Bielany",
+    "latitude": 52.285,
+    "longitude": 20.946
+  },
+  {
+    "id": 10,
+    "title": "Znaleziony pies",
+    "category": "pies",
+    "description": "Piesek bez właściciela, bezpieczny u znalazcy.",
+    "type": "znalezione",
+    "date": "18.10.2026",
+    "city": "Warszawa, Ursynów",
+    "latitude": 52.1613,
+    "longitude": 21.0298
+  },
+  {
+    "id": 11,
+    "title": "Znaleziony telefon",
+    "category": "telefon",
+    "description": "Telefon znaleziony niedaleko metra.",
+    "type": "znalezione",
+    "date": "18.10.2026",
+    "city": "Warszawa, Centrum",
+    "latitude": 52.223,
+    "longitude": 21.0118
+  },
+  {
+    "id": 12,
+    "title": "Znaleziony portfel",
+    "category": "portfel",
+    "description": "Fioletowy portfel odnaleziony niedaleko dworca.",
+    "type": "znalezione",
+    "date": "17.10.2026",
+    "city": "Warszawa, Dworzec Zachodni",
+    "latitude": 52.2189,
+    "longitude": 20.965
+  }
+]

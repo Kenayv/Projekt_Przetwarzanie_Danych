@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="ZGUBA — lokalizacja">
+  <rect x="8" y="8" width="496" height="496" rx="124" fill="#171717"/>
+  <path d="M256 91C177 91 113 155 113 234c0 108 143 202 143 202s143-94 143-202c0-79-64-143-143-143Z" fill="#FFFFFF"/>
+  <circle cx="256" cy="226" r="53" fill="#171717"/>
+</svg>
