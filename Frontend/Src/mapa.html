@@ -1,19 +1,32 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
     <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#ffffff">
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#ffffff" />
         <title>Mapa zgłoszeń | ZGUBA</title>
         <link
             href="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.css"
             rel="stylesheet"
-        >
-        <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
-        <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
-        <link rel="shortcut icon" href="assets/favicon/favicon.ico">
-        <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-        <link rel="stylesheet" href="mapa.css">
+        />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="assets/favicon/favicon.svg"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="assets/favicon/favicon-32.png"
+        />
+        <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+        <link
+            rel="apple-touch-icon"
+            href="assets/favicon/apple-touch-icon.png"
+        />
+        <link rel="stylesheet" href="mapa.css" />
+        <link rel="stylesheet" href="filtry.css" />
     </head>
     <body>
         <header class="naglowek">
@@ -23,35 +36,58 @@
                 <a href="mapa.html">Mapa</a>
             </nav>
         </header>
-
+        <!--      -->
         <main class="strona">
             <aside class="panel" aria-label="Zgłoszenia">
                 <div class="panel-gora">
                     <h1 class="tytul">Mapa zgłoszeń</h1>
-                    <p class="opis-gora">Wersja demonstracyjna — dane i lokalizacje testowe.</p>
                     <div class="wybor" role="group" aria-label="Typ zgłoszenia">
-                        <button type="button" id="wybor-zgubione" class="aktywny" aria-pressed="true">Zgubione</button>
-                        <button type="button" id="wybor-znalezione" aria-pressed="false">Znalezione</button>
+                        <button
+                            type="button"
+                            id="wybor-zgubione"
+                            class="aktywny"
+                            aria-pressed="true"
+                        >
+                            Zgubione
+                        </button>
+                        <button
+                            type="button"
+                            id="wybor-znalezione"
+                            aria-pressed="false"
+                        >
+                            Znalezione
+                        </button>
                     </div>
-                    <input
-                        id="szukaj"
-                        class="wyszukiwanie"
-                        type="search"
-                        placeholder="Szukaj przedmiotu lub miejsca..."
-                        aria-label="Wyszukaj zgłoszenie"
-                    >
+                    <div id="kryteria">
+                        <input
+                            id="szukaj"
+                            class="wyszukiwanie"
+                            type="search"
+                            placeholder="Szukaj przedmiotu lub miejsca..."
+                            aria-label="Wyszukaj zgłoszenie"
+                        />
+                        <button class="przycisk" id="filtry">
+                            <img
+                                src="/Frontend/Src/assets/icons/icons8-filter-48.png"
+                                alt=""
+                                srcset=""
+                            />
+                        </button>
+                    </div>
                 </div>
+
                 <div class="lista-naglowek">
                     <span id="tytul-listy">Zgubione przedmioty</span>
                     <span class="liczba" id="liczba">0 zgłoszeń</span>
                 </div>
+
                 <div id="lista" class="lista" aria-live="polite">
                     <p class="pusto">Wczytywanie zgłoszeń...</p>
                 </div>
-                <div class="panel-dol">
-                    <p class="info-danych">
-                        Edytuj zgloszenia.json, aby zmienić przykładowe dane.
-                    </p>
+
+                <div id="setFiltry" hidden>
+                    <h3>Filtry</h3>
+                    <form id="filterForm"></form>
                 </div>
             </aside>
             <section class="mapa-kontener" aria-label="Interaktywna mapa">
@@ -62,13 +98,16 @@
                 </div>
                 <div class="mapa-przyciski">
                     <button id="tryb-2d" type="button">2D</button>
-                    <button id="tryb-3d" class="aktywny" type="button">3D</button>
+                    <button id="tryb-3d" class="aktywny" type="button">
+                        3D
+                    </button>
                 </div>
             </section>
         </main>
 
         <script src="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.js"></script>
-        <script src="mapbox.local.js" defer></script>
+        <script src="mapbox.example.js" defer></script>
+        <script src="filtry.js" defer></script>
         <script src="mapa.js" defer></script>
     </body>
 </html>

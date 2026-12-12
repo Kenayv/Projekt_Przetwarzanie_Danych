@@ -316,3 +316,4 @@ if (
     lista.textContent = "Wczytywanie zgłoszeń...";
     void pobierzZgloszenia();
 }
+// 
