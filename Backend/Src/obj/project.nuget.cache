@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kYyXhDvaoIU=",
+  "dgSpecHash": "JebxCnSHfbg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Student\\Desktop\\sigmoza\\Projekt_Przetwarzanie_Danych\\backend\\src\\Src.csproj",
+  "projectFilePath": "C:\\Users\\Student\\Desktop\\sigmoza_mp4\\Projekt_Przetwarzanie_Danych\\backend\\src\\Src.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Student\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\Student\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.9\\microsoft.aspnetcore.openapi.10.0.9.nupkg.sha512",
