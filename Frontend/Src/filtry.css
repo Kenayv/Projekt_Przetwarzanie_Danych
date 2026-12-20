@@ -1,0 +1,115 @@
+/* Ładuj po mapa.css */
+#setFiltry[hidden],
+#lista[hidden] {
+    display: none !important;
+}
+#setFiltry:not([hidden]) {
+    display: block;
+    padding: 0 20px 20px;
+}
+#setFiltry h3 {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 750;
+}
+#filterForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+}
+#filterForm > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+/* dwie daty obok siebie */
+#filterForm > label:has([type="date"]) {
+    grid-column: auto;
+}
+#filterForm > label,
+#filterForm legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--ciemny);
+    font-size: 12px;
+    font-weight: 600;
+}
+#filterForm input:not([type="checkbox"]),
+#filterForm select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    color: var(--czarny);
+    background: var(--bialy);
+    border: 1px solid var(--linia);
+    border-radius: 10px;
+    font-size: 13px;
+}
+#filterForm input:focus,
+#filterForm select:focus {
+    outline: none;
+    border-color: var(--szary);
+}
+
+/* kategorie jako przyciski */
+#filterForm fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+#filterForm legend {
+    padding: 0;
+    margin-bottom: 8px;
+}
+#filterForm fieldset label {
+    position: relative;
+    padding: 8px 12px;
+    background: var(--tlo);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: var(--ciemny);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    cursor: pointer;
+}
+#filterForm fieldset label:hover {
+    border-color: var(--szary);
+}
+#filterForm fieldset input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+#filterForm fieldset label:has(:checked) {
+    background: var(--czarny);
+    color: var(--bialy);
+}
+#filterForm fieldset label:has(:focus-visible),
+#filterForm button:focus-visible {
+    outline: 2px solid var(--czarny);
+    outline-offset: 2px;
+}
+
+.filtr-komunikat {
+    margin: 0;
+    color: var(--zgubione);
+    font-size: 12px;
+}
+.filtr-komunikat:empty {
+    display: none;
+}
+#filterForm button {
+    padding: 11px 16px;
+    background: var(--bialy);
+    border: 1px solid var(--linia);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+#filterForm button:hover {
+    background: var(--tlo);
+}
