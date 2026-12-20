@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
     <head>
         <meta charset="utf-8" />
@@ -14,6 +14,8 @@
             type="image/svg+xml"
             href="assets/favicon/favicon.svg"
         />
+    
+        
         <link
             rel="icon"
             type="image/png"
@@ -27,6 +29,7 @@
         />
         <link rel="stylesheet" href="mapa.css" />
         <link rel="stylesheet" href="filtry.css" />
+        <link rel="stylesheet" href="chat.css" />
     </head>
     <body>
         <header class="naglowek">
@@ -36,7 +39,7 @@
                 <a href="mapa.html">Mapa</a>
             </nav>
         </header>
-        <!--      -->
+
         <main class="strona">
             <aside class="panel" aria-label="Zgłoszenia">
                 <div class="panel-gora">
@@ -90,6 +93,7 @@
                     <form id="filterForm"></form>
                 </div>
             </aside>
+
             <section class="mapa-kontener" aria-label="Interaktywna mapa">
                 <div id="mapa"></div>
                 <div class="informacja-mapy">
@@ -105,6 +109,125 @@
             </section>
         </main>
 
+        <!-- Okienko czatu – otwiera się tylko po kliknięciu „Wyślij wiadomość” w ogłoszeniu -->
+        <div
+            class="chat-widget chat-hidden"
+            id="chatWidget"
+            role="dialog"
+            aria-label="Czat"
+        >
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-title" id="chatTitle"
+                        >Wiadomość do autora</span
+                    >
+                    <span class="chat-subtitle" id="chatSubtitle"></span>
+                </div>
+                <button
+                    type="button"
+                    class="chat-minimize"
+                    id="chatMinimize"
+                    aria-label="Zamknij czat"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div class="messageArea" id="messageArea"></div>
+            <form class="chat-form" id="chatForm" onsubmit="return false;">
+                <input
+                    class="chat-input"
+                    type="text"
+                    id="message"
+                    placeholder="Napisz wiadomość..."
+                    autocomplete="off"
+                    required
+                />
+                <button class="chat-send" type="submit">Wyślij</button>
+            </form>
+        </div>
+
+        <script>
+            (function () {
+                const chatWidget = document.getElementById("chatWidget");
+                const chatMinimize = document.getElementById("chatMinimize");
+                const chatTitle = document.getElementById("chatTitle");
+                const chatSubtitle = document.getElementById("chatSubtitle");
+                const form = document.getElementById("chatForm");
+                const message = document.getElementById("message");
+                const messageArea = document.getElementById("messageArea");
+
+                let aktywnyPokoj = null;
+
+                function kluczPokoju(pokoj) {
+                    return `zguba_chat_${pokoj}`;
+                }
+
+                function pobierzWiadomosci(pokoj) {
+                    try {
+                        return (
+                            JSON.parse(
+                                localStorage.getItem(kluczPokoju(pokoj)),
+                            ) || []
+                        );
+                    } catch {
+                        return [];
+                    }
+                }
+
+                function zapiszWiadomosc(pokoj, tekst) {
+                    const historia = pobierzWiadomosci(pokoj);
+                    historia.push({ tekst, moja: true, czas: Date.now() });
+                    localStorage.setItem(
+                        kluczPokoju(pokoj),
+                        JSON.stringify(historia),
+                    );
+                }
+
+                function pokazWiadomosc(tekst, moja) {
+                    const msg = document.createElement("p");
+                    msg.className = moja ? "message message-own" : "message";
+                    msg.textContent = tekst;
+                    messageArea.appendChild(msg);
+                    messageArea.scrollTop = messageArea.scrollHeight;
+                }
+
+                function otworzCzatDoUzytkownika(item) {
+                    const id = String(item.id ?? item.title ?? "");
+                    if (!id) return;
+
+                    aktywnyPokoj = `ogloszenie_${id}`;
+                    chatTitle.textContent = item.author ?? `Ogłoszenie #${id}`;
+                    chatSubtitle.textContent = item.title;
+
+                    messageArea.replaceChildren();
+                    const historia = pobierzWiadomosci(aktywnyPokoj);
+                    historia.forEach((w) => pokazWiadomosc(w.tekst, w.moja));
+
+                    chatWidget.classList.remove("chat-hidden");
+                    messageArea.scrollTop = messageArea.scrollHeight;
+                    message.focus();
+                }
+
+                function zamknijCzat() {
+                    chatWidget.classList.add("chat-hidden");
+                }
+
+                window.otworzCzatDoUzytkownika = otworzCzatDoUzytkownika;
+                chatMinimize.addEventListener("click", zamknijCzat);
+
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const tekst = message.value.trim();
+                    if (!tekst || !aktywnyPokoj) return;
+
+                    zapiszWiadomosc(aktywnyPokoj, tekst);
+                    pokazWiadomosc(tekst, true);
+                    message.value = "";
+                    message.focus();
+                });
+            })();
+        </script>
         <script src="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.js"></script>
         <script src="mapbox.example.js" defer></script>
         <script src="filtry.js" defer></script>

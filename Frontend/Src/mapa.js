@@ -194,6 +194,17 @@ if (
         dane.forEach((item) => {
             const elementMarkera = stworzMarker(item);
             const popup = document.createElement("div");
+
+            const btnNapisz = document.createElement("button");
+            btnNapisz.type = "button";
+            btnNapisz.className = "popup-btn-chat";
+            btnNapisz.textContent = "Wyślij wiadomość";
+            btnNapisz.addEventListener("click", () => {
+                if (window.otworzCzatDoUzytkownika) {
+                    window.otworzCzatDoUzytkownika(item);
+                }
+            });
+
             popup.append(
                 tekstElement("div", "popup-typ", item.type),
                 tekstElement("h3", "popup-tytul", item.title),
@@ -208,6 +219,7 @@ if (
                     "popup-meta",
                     `${item.city} · ${item.date}`,
                 ),
+                btnNapisz,
             );
 
             const marker = new mapboxgl.Marker({
@@ -316,4 +328,3 @@ if (
     lista.textContent = "Wczytywanie zgłoszeń...";
     void pobierzZgloszenia();
 }
-// 
