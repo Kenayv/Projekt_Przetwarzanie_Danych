@@ -1,0 +1,32 @@
+URUCHOMIENIE MAPY ZGUBA
+=======================
+
+Mapa jest statyczna i nie wymaga PHP, XAMPP ani bazy danych.
+Przykladowe zgloszenia znajduja sie w pliku zgloszenia.json.
+
+Konfiguracja Mapbox:
+1. Skopiuj plik mapbox.example.js jako mapbox.local.js.
+2. W mapbox.local.js wpisz swoj publiczny token Mapbox (zaczyna sie od pk.).
+   Nie uzywaj tokenu sekretnego (sk.); kod strony jest widoczny w przegladarce.
+3. Ogranicz token do odpowiednich adresow URL w ustawieniach konta Mapbox.
+   Plik mapbox.local.js jest ignorowany przez Git i nie trafi do repozytorium.
+
+Uruchomienie przez Python:
+1. Otworz PowerShell w folderze Frontend\Src.
+2. Uruchom polecenie:
+
+   python -m http.server 8000 --bind 127.0.0.1
+
+3. Otworz w przegladarce:
+
+   http://127.0.0.1:8000/mapa.html
+
+Mozesz tez uruchomic plik mapa.html przez rozszerzenie Live Server w VS Code.
+Nie otwieraj pliku bezposrednio jako file://, poniewaz przegladarka moze
+zablokowac wczytywanie danych z JSON.
+
+Aby dodac lub zmienic przykladowe zgloszenia, edytuj zgloszenia.json.
+Zawartosc pliku musi pozostac poprawnym JSON-em.
+
+Mapa Mapbox wymaga polaczenia z internetem i dzialajacego tokenu Mapbox.
+Zatrzymanie serwera Python: Ctrl+C w oknie PowerShell.

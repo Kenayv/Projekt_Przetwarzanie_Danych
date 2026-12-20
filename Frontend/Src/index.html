@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
     <head>
         <meta charset="UTF-8" />
@@ -7,6 +7,24 @@
             name="description"
             content="ZGUBA - mapa zgubionych i znalezionych rzeczy."
         />
+
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="assets/favicon/favicon.svg"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="assets/favicon/favicon-32.png"
+        />
+        <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+        <link
+            rel="apple-touch-icon"
+            href="assets/favicon/apple-touch-icon.png"
+        />
+
         <title>ZGUBA - Zgubione i znalezione</title>
         <link rel="stylesheet" href="index.css" />
     </head>
@@ -22,8 +40,8 @@
                     <a href="#kontakt">Kontakt</a>
                 </nav>
 
-                <a href="mapa.php" class="btn btn-czarny link-mapa"
-                    >Przeglądaj mapę <span aria-hidden="true">↗</span></a
+                <a href="mapa.html" class="btn btn-czarny link-mapa"
+                    >Przeglądaj mapę</a
                 >
                 <button
                     class="menu-btn"
@@ -38,7 +56,7 @@
         </header>
 
         <main>
-            <!-- Główna część strony -->
+            <!-- Główna część strony. -->
             <section class="container start" id="start">
                 <div>
                     <span class="etykieta">Zgubione i znalezione</span>
@@ -50,14 +68,12 @@
                         zgłoszenia w swojej okolicy lub dodaj nowe na mapie.
                     </p>
                     <div class="przyciski">
-                        <a href="mapa.php" class="btn btn-czarny"
-                            >Przeglądaj mapę
-                            <span aria-hidden="true">→</span></a
-                        >
+                        <a href="mapa.html" class="btn btn-czarny"
+                            >Przeglądaj mapę <span aria-hidden="true"></span
+                        ></a>
                         <a href="dodaj.php" class="btn btn-ramka"
-                            >Dodaj zgłoszenie
-                            <span aria-hidden="true">＋</span></a
-                        >
+                            >Dodaj zgłoszenie <span aria-hidden="true"></span
+                        ></a>
                     </div>
                 </div>
                 <div class="obrazek-start">
@@ -118,13 +134,13 @@
                         przedmiotów. Możesz szukać po nazwie, kategorii i
                         miejscu.
                     </p>
-                    <a href="mapa.php" class="btn btn-czarny"
-                        >Szukaj na mapie <span aria-hidden="true">→</span></a
+                    <a href="mapa.html" class="btn btn-czarny"
+                        >Szukaj na mapie</a
                     >
                 </div>
                 <div class="obrazek">
                     <img
-                        src="assets/search.png"
+                        src="assets/hero.png"
                         alt="Wyszukiwanie przedmiotu na mapie"
                         width="1448"
                         height="1086"
@@ -150,7 +166,7 @@
                         lokalizację. Możesz też dołączyć zdjęcie przedmiotu.
                     </p>
                     <a href="dodaj.php" class="btn btn-zielony"
-                        >Dodaj zgłoszenie <span aria-hidden="true">＋</span></a
+                        >Dodaj zgłoszenie</a
                     >
                 </div>
             </section>
@@ -163,7 +179,7 @@
                         bez podawania numeru telefonu na stronie.
                     </p>
                     <a href="czat.php" class="btn btn-ramka"
-                        >Przejdź do czatu <span aria-hidden="true">→</span></a
+                        >Przejdź do czatu</a
                     >
                 </div>
                 <div class="obrazek">
@@ -230,9 +246,7 @@
                         lub znalezienia przedmiotu.
                     </p>
                 </div>
-                <a href="dodaj.php" class="btn"
-                    >Dodaj zgłoszenie <span aria-hidden="true">→</span></a
-                >
+                <a href="dodaj.php" class="btn">Dodaj zgłoszenie</a>
             </section>
         </main>
 
@@ -260,7 +274,7 @@
                 menuButton.setAttribute("aria-expanded", opened);
                 menuButton.setAttribute(
                     "aria-label",
-                    opened ? "Zamknij menu" : "Otwórz menu",
+                    opened ? "Zamknij menu" : "Otwórz menu"
                 );
                 menuButton.textContent = opened ? "×" : "☰";
             });

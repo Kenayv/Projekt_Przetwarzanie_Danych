@@ -1,0 +1,595 @@
+/* Zmienne */
+:root {
+    --czarny: #171717;
+    --ciemny: #555555;
+    --szary: #929292;
+    --linia: #e8e8e8;
+    --tlo: #f5f5f5;
+    --bialy: #ffffff;
+    --zgubione: #d34c56;
+    --znalezione: #238b6a;
+    --wysokosc-menu: 76px;
+}
+* {
+    box-sizing: border-box;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--czarny);
+    background: var(--tlo);
+}
+button,
+input {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+.naglowek {
+    height: var(--wysokosc-menu);
+    position: relative;
+    z-index: 10;
+    background: var(--bialy);
+    border-bottom: 1px solid var(--linia);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 28px;
+}
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    white-space: nowrap;
+}
+.nawigacja {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    margin-left: auto;
+}
+.nawigacja a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ciemny);
+}
+.nawigacja a:hover {
+    color: var(--czarny);
+}
+.konto {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.przycisk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    background: var(--bialy);
+    color: var(--czarny);
+    border: 1px solid var(--linia);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.przycisk:hover {
+    background: var(--tlo);
+}
+.przycisk.czarny {
+    background: var(--czarny);
+    color: var(--bialy);
+    border-color: var(--czarny);
+}
+.przycisk.czarny:hover {
+    background: #333;
+}
+.avatar {
+    background: var(--czarny);
+    color: var(--bialy);
+    border: 0;
+    border-radius: 50%;
+    width: 41px;
+    height: 41px;
+    font-weight: 800;
+}
+.konto-menu {
+    position: relative;
+}
+.konto-menu summary {
+    list-style: none;
+    cursor: pointer;
+}
+.konto-menu summary::-webkit-details-marker {
+    display: none;
+}
+.konto-lista {
+    position: absolute;
+    top: 51px;
+    right: 0;
+    width: 210px;
+    background: var(--bialy);
+    border: 1px solid var(--linia);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px #17171720;
+    padding: 7px;
+}
+.konto-lista a {
+    display: block;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+.konto-lista a:hover {
+    background: var(--tlo);
+}
+.strona {
+    position: relative;
+    display: flex;
+    height: calc(100dvh - var(--wysokosc-menu));
+    min-height: 420px;
+    overflow: hidden;
+}
+.panel {
+    z-index: 2;
+    width: 400px;
+    flex: 0 0 400px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bialy);
+    border-right: 1px solid var(--linia);
+}
+.panel-gora {
+    padding: 22px 20px 17px;
+    border-bottom: 1px solid var(--linia);
+}
+.tytul {
+    margin: 0 0 6px;
+    font-size: 22px;
+    letter-spacing: -0.7px;
+}
+.opis-gora {
+    color: var(--szary);
+    font-size: 13px;
+    margin: 0 0 20px;
+}
+.wybor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--tlo);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+}
+.wybor button {
+    border: 0;
+    color: var(--ciemny);
+    background: transparent;
+    border-radius: 9px;
+    padding: 12px 7px;
+    font-size: 13px;
+    font-weight: 750;
+}
+.wybor button.aktywny {
+    color: var(--czarny);
+    background: var(--bialy);
+    box-shadow: 0 2px 7px #17171712;
+}
+#kryteria {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+.wyszukiwanie {
+    width: 100%;
+    border: 1px solid var(--linia);
+    background: var(--bialy);
+    border-radius: 10px;
+    outline: none;
+    margin-top: 15px;
+    padding: 13px 14px;
+    font-size: 13px;
+}
+.wyszukiwanie:focus {
+    border-color: var(--szary);
+}
+#filtry {
+    max-width: 45px;
+    max-height: 45px;
+    margin-left: 4px;
+}
+#filtry img {
+    width: 20px;
+    height: 20px;
+}
+
+.lista-naglowek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px 10px;
+    font-size: 13px;
+    font-weight: 750;
+}
+.liczba {
+    color: var(--szary);
+    font-weight: 500;
+}
+#setFiltry {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 12px 12px;
+}
+.lista,
+#setFiltry {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 12px 12px;
+}
+.ogloszenie {
+    width: 100%;
+    display: flex;
+    text-align: left;
+    gap: 12px;
+    padding: 15px 12px;
+    background: var(--bialy);
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--linia);
+    border-radius: 8px;
+}
+.ogloszenie:hover,
+.ogloszenie.wybrane {
+    background: var(--tlo);
+    border-color: var(--linia);
+}
+.miniatura {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    background: var(--tlo);
+    border-radius: 10px;
+}
+.dane {
+    min-width: 0;
+    flex: 1;
+}
+.nazwa {
+    font-weight: 750;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+.opis {
+    color: var(--ciemny);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+    display: -webkit-box;
+    display: -webkit-box;
+    display: box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.szczegoly {
+    color: var(--szary);
+    font-size: 11px;
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+.pusto {
+    padding: 40px 10px;
+    text-align: center;
+    color: var(--szary);
+    font-size: 13px;
+}
+.panel-dol {
+    padding: 15px 20px 20px;
+    border-top: 1px solid var(--linia);
+    background: var(--bialy);
+}
+.info-danych {
+    margin: 0;
+    color: var(--szary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.dodawanie {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.dodawanie a {
+    padding: 14px 8px;
+    text-align: center;
+    background: var(--czarny);
+    color: var(--bialy);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 750;
+}
+.dodawanie a:last-child {
+    background: var(--ciemny);
+}
+.dodawanie a:hover {
+    opacity: 0.88;
+}
+.mapa-kontener {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+#mapa {
+    position: absolute;
+    inset: 0;
+}
+.informacja-mapy {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    left: 20px;
+    background: var(--bialy);
+    border: 1px solid var(--linia);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    box-shadow: 0 4px 18px #17171712;
+}
+.kropka {
+    display: inline-block;
+    vertical-align: middle;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    border-radius: 50%;
+}
+.kropka.czerwona {
+    background: var(--zgubione);
+}
+.kropka.zielona {
+    background: var(--znalezione);
+}
+.mapa-przyciski {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 8px;
+}
+.mapa-przyciski button {
+    border: 1px solid var(--linia);
+    border-radius: 9px;
+    background: var(--bialy);
+    padding: 11px 13px;
+    font-size: 12px;
+    font-weight: 750;
+}
+.mapa-przyciski button.aktywny {
+    background: var(--czarny);
+    color: var(--bialy);
+}
+/* Wygenerowane obrazki 3D jako markery Mapbox. Nie ustawiaj transform na kontenerze: Mapbox sam go pozycjonuje. */
+.pinezka-3d {
+    width: 64px;
+    height: 74px;
+    cursor: pointer;
+}
+.pinezka-3d img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px #0008);
+    transition: transform 0.18s ease;
+    pointer-events: none;
+}
+.pinezka-3d:hover img {
+    transform: scale(1.12);
+}
+.pinezka-3d:focus-visible {
+    outline: 2px solid var(--bialy);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+.typ-punktu {
+    position: absolute;
+    top: 1px;
+    right: -4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 900;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--bialy);
+    box-shadow: 0 2px 5px #0008;
+    pointer-events: none;
+}
+.typ-punktu.zgubione {
+    background: var(--zgubione);
+}
+.typ-punktu.znalezione {
+    background: var(--znalezione);
+}
+.pinezka-zapasowa {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: var(--czarny);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    box-shadow: 0 3px 12px #0008;
+}
+.pinezka-zapasowa span {
+    font-weight: 700;
+}
+.miniatura img {
+    width: 42px;
+    height: 48px;
+    object-fit: contain;
+}
+.miniatura {
+    overflow: visible;
+}
+.popup-kategoria {
+    font-size: 11px;
+    color: var(--szary);
+    margin: -4px 0 8px;
+}
+.mapboxgl-popup-content {
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 210px;
+    box-shadow: 0 8px 32px #0004;
+}
+.mapboxgl-popup-close-button {
+    padding: 5px 9px;
+    font-size: 18px;
+}
+.popup-typ {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ciemny);
+    margin-bottom: 7px;
+}
+.popup-tytul {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+.popup-opis {
+    color: var(--ciemny);
+    margin: 0 0 9px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.popup-meta {
+    font-size: 11px;
+    color: var(--szary);
+    margin-bottom: 10px;
+}
+.popup-link {
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: underline;
+}
+.mapboxgl-ctrl-bottom-left {
+    display: none;
+}
+@media (max-width: 1050px) {
+    .naglowek {
+        gap: 12px;
+        padding: 0 18px;
+    }
+    .nawigacja {
+        gap: 14px;
+    }
+    .panel {
+        width: 350px;
+        flex-basis: 350px;
+    }
+}
+@media (max-width: 760px) {
+    :root {
+        --wysokosc-menu: 65px;
+    }
+    .naglowek {
+        padding: 0 14px;
+    }
+    .logo {
+        font-size: 22px;
+    }
+    .nawigacja {
+        gap: 9px;
+    }
+    .nawigacja a {
+        font-size: 12px;
+    }
+    .nawigacja a:first-child {
+        display: none;
+    }
+    .konto .przycisk {
+        padding: 10px;
+        font-size: 11px;
+    }
+    .strona {
+        flex-direction: column-reverse;
+        overflow-y: auto;
+        height: calc(100dvh - var(--wysokosc-menu));
+    }
+    .mapa-kontener {
+        flex: 0 0 43vh;
+        min-height: 270px;
+    }
+    .panel {
+        width: 100%;
+        flex: 1 0 auto;
+        min-height: 350px;
+        border-right: 0;
+        border-top: 1px solid var(--linia);
+    }
+    .lista {
+        max-height: 320px;
+    }
+    .panel-gora {
+        padding: 14px;
+    }
+    .tytul {
+        font-size: 19px;
+    }
+    .opis-gora {
+        margin-bottom: 10px;
+    }
+    .mapa-przyciski {
+        top: 12px;
+        right: 10px;
+    }
+    .informacja-mapy {
+        top: 12px;
+        left: 10px;
+        gap: 8px;
+        font-size: 10px;
+        padding: 10px;
+    }
+    .pinezka-3d {
+        width: 54px;
+        height: 63px;
+    }
+}
+@media (max-width: 450px) {
+    .nawigacja a {
+        display: none;
+    }
+    .konto {
+        margin-left: auto;
+    }
+}
