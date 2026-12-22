@@ -10,13 +10,13 @@ builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var frontend_url = "http://localhost:5500";
+var frontendUrls = new[] { "http://localhost:5500", "http://127.0.0.1:5500" };
 
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.WithOrigins(frontend_url).AllowAnyHeader().AllowAnyMethod().AllowCredentials();
+        policy.WithOrigins(frontendUrls).AllowAnyHeader().AllowAnyMethod().AllowCredentials();
     });
 });
 

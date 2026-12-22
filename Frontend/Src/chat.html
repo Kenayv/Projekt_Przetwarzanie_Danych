@@ -1,59 +1,106 @@
 <!doctype html>
 <html>
     <head>
+        <meta charset="utf-8" />
+        <style>
+            /* Tymczasowo, jeśli nie ładujesz tutaj mapa.css */
+            :root {
+                --bialy: #ffffff;
+                --czarny: #171717;
+                --linia: #e5e5e5;
+                --szary: #737373;
+                --tlo: #f5f5f5;
+            }
+        </style>
         <link rel="stylesheet" href="chat.css" />
     </head>
 
     <body>
-        <div class="container">
-            <form class="form" id="form">
+        <div class="chat-widget">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-title" style="color: var(--czarny);">Czat</span>
+                    <span class="chat-subtitle">Ogłoszenie #1</span>
+                </div>
+            </div>
+
+            <div class="messageArea" id="messageArea"></div>
+
+            <form class="chat-form" id="form">
                 <input
-                    class="input"
+                    class="chat-input"
                     type="text"
-                    placeholder="Name"
-                    id="myname"
-                />
-                <input
-                    class="input"
-                    type="text"
-                    placeholder="Message"
+                    placeholder="Wiadomość..."
                     id="message"
                 />
-                <button class="button">Send Message</button>
+                <button class="chat-send" type="submit">Wyślij</button>
             </form>
-            <div class="messageArea" id="messageArea"></div>
         </div>
 
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
         <script>
-            let socket = io();
+            const listingId = 1; // FIXME: docelowo z URL / strony ogłoszenia
+            const senderId = 1;  // FIXME: docelowo z sesji / JWT
+            const receiverId = 2;
 
-            let form = document.getElementById("form");
-            let myname = document.getElementById("myname");
-            let message = document.getElementById("message");
-            let messageArea = document.getElementById("messageArea");
+            const form = document.getElementById("form");
+            const message = document.getElementById("message");
+            const messageArea = document.getElementById("messageArea");
 
-            form.addEventListener("submit", (e) => {
-                e.preventDefault();
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("http://localhost:5054/hubs/chat")
+                .withAutomaticReconnect()
+                .build();
 
-                if (message.value) {
-                    socket.emit("send name", myname.value);
-                    socket.emit("send message", message.value);
-                    message.value = "";
+            function appendMessage(msg) {
+                const wrapper = document.createElement("p");
+                wrapper.classList.add("message");
+                if (msg.senderId === senderId) {
+                    wrapper.classList.add("message-own");
                 }
-            });
 
-            socket.on("send name", (username) => {
-                let name = document.createElement("p");
-                name.classList.add("message");
-                name.innerHTML = `<span class="username">${username}:</span>`;
-                messageArea.appendChild(name);
-            });
+                const userSpan = document.createElement("span");
+                userSpan.classList.add("username");
+                userSpan.textContent = `User #${msg.senderId}: `;
 
-            socket.on("send message", (chat) => {
-                let chatContent = document.createElement("p");
-                chatContent.classList.add("message");
-                chatContent.textContent = chat;
-                messageArea.appendChild(chatContent);
+                const textNode = document.createTextNode(msg.content);
+
+                wrapper.appendChild(userSpan);
+                wrapper.appendChild(textNode);
+                messageArea.appendChild(wrapper);
+                messageArea.scrollTop = messageArea.scrollHeight;
+            }
+
+            async function loadHistory() {
+                try {
+                    const res = await fetch(`http://localhost:5054/messages/${listingId}`);
+                    if (!res.ok) return;
+                    const history = await res.json();
+                    history.forEach(appendMessage);
+                } catch (err) {
+                    console.error("Nie udało się pobrać historii:", err);
+                }
+            }
+
+            connection.on("ReceiveMessage", appendMessage);
+
+            loadHistory();
+
+            connection.start()
+                .then(() => connection.invoke("JoinListingChat", listingId))
+                .catch((err) => console.error("Błąd SignalR:", err));
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const text = message.value.trim();
+                if (!text) return;
+
+                try {
+                    await connection.invoke("SendMessage", listingId, senderId, receiverId, text);
+                    message.value = "";
+                } catch (err) {
+                    console.error("Nie udało się wysłać:", err);
+                }
             });
         </script>
     </body>
