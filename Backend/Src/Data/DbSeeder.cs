@@ -2,14 +2,15 @@ public static class DbSeeder
 {
     public static void Seed(AppDbContext db)
     {
-        if (db.Users.Any()) return; // dane już są
+        if (db.Users.Any())
+            return; // dane już są
 
         var categories = new[]
         {
             new Category { Name = "Telefony", Description = "Smartfony i akcesoria" },
             new Category { Name = "Portfele i dokumenty" },
             new Category { Name = "Klucze" },
-            new Category { Name = "Zwierzęta" }
+            new Category { Name = "Zwierzęta" },
         };
         db.Categories.AddRange(categories);
 
@@ -20,7 +21,7 @@ public static class DbSeeder
             FirstName = "Jan",
             LastName = "Kowalski",
             PhoneNumber = "123456789",
-            Settings = new UserSettings { Theme = Theme.Dark, Language = "PL" }
+            Settings = new UserSettings { Theme = Theme.Dark, Language = "PL" },
         };
         var anna = new User
         {
@@ -28,7 +29,7 @@ public static class DbSeeder
             PasswordHash = "fake-hash-2",
             FirstName = "Anna",
             LastName = "Nowak",
-            Settings = new UserSettings()
+            Settings = new UserSettings(),
         };
         db.Users.AddRange(jan, anna);
 
@@ -43,7 +44,6 @@ public static class DbSeeder
             Longitude = 19.0238,
             EventDate = DateTime.UtcNow.AddDays(-2),
             ExpiresAt = DateTime.UtcNow.AddDays(28),
-            EventCity = "Katowice"
         };
         var listing2 = new Listing
         {
@@ -56,17 +56,18 @@ public static class DbSeeder
             Longitude = 19.0216,
             EventDate = DateTime.UtcNow.AddDays(-1),
             ExpiresAt = DateTime.UtcNow.AddDays(29),
-            EventCity = "Katowice"
         };
         db.Listings.AddRange(listing1, listing2);
 
-        db.Messages.Add(new Message
-        {
-            Sender = anna,
-            Receiver = jan,
-            Listing = listing1,
-            Content = "Cześć, chyba znalazłam twój telefon!"
-        });
+        db.Messages.Add(
+            new Message
+            {
+                Sender = anna,
+                Receiver = jan,
+                Listing = listing1,
+                Content = "Cześć, chyba znalazłam twój telefon!",
+            }
+        );
 
         db.SaveChanges();
     }

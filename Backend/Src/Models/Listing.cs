@@ -28,8 +28,5 @@ public class Listing
     public DateTime ExpiresAt { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    [MaxLength(100)]
-    public string? EventCity { get; set; }
-
     public List<Message> Messages { get; set; } = new();
 }

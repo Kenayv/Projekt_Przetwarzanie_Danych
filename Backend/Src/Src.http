@@ -1,13 +1,15 @@
 @Src_HostAddress = http://localhost:5054
 
-GET {{Src_HostAddress}}/weatherforecast/
+### Returns all listings in JSON format
+
+GET {{Src_HostAddress}}/Listings/all
 Accept: application/json
 
-###
+### Returns a single listing in JSON format
 
+@Src_id = 1
 
-
-GET {{Src_HostAddress}}/Listing/
+GET {{Src_HostAddress}}/Listings/{{{{Src_id}}}}  
 Accept: application/json
 
 ###

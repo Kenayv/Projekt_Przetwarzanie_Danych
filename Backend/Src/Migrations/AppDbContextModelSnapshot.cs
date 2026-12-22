@@ -56,10 +56,6 @@ namespace Src.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("EventCity")
-                        .HasMaxLength(100)
-                        .HasColumnType("TEXT");
-
                     b.Property<DateTime>("EventDate")
                         .HasColumnType("TEXT");
 
@@ -125,11 +121,11 @@ namespace Src.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ListingId");
-
                     b.HasIndex("ReceiverId");
 
                     b.HasIndex("SenderId");
+
+                    b.HasIndex("ListingId", "SentAt");
 
                     b.ToTable("Messages");
                 });
