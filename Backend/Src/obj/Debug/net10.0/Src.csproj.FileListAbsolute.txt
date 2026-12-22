@@ -450,3 +450,4 @@ C:\Users\grosi\Desktop\lost_n_found\backend\src\obj\Debug\net10.0\refint\Src.dll
 C:\Users\grosi\Desktop\lost_n_found\backend\src\obj\Debug\net10.0\Src.pdb
 C:\Users\grosi\Desktop\lost_n_found\backend\src\obj\Debug\net10.0\Src.genruntimeconfig.cache
 C:\Users\grosi\Desktop\lost_n_found\backend\src\obj\Debug\net10.0\ref\Src.dll
+C:\Users\grosi\Desktop\lost_n_found\backend\src\obj\Debug\net10.0\Src.sourcelink.json
