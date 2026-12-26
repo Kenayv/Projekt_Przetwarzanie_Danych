@@ -1,0 +1,13 @@
+@Src_HostAddress = http://localhost:5054
+
+GET {{Src_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+
+
+GET {{Src_HostAddress}}/Listing/
+Accept: application/json
+
+###
