@@ -38,6 +38,7 @@
                     <a href="#funkcje">Funkcje</a>
                     <a href="#czat">Czat</a>
                     <a href="#kontakt">Kontakt</a>
+                    <a href="konto.html" class="link-konto">Zaloguj się</a>
                 </nav>
 
                 <a href="mapa.html" class="btn btn-czarny link-mapa"
@@ -71,7 +72,7 @@
                         <a href="mapa.html" class="btn btn-czarny"
                             >Przeglądaj mapę <span aria-hidden="true"></span
                         ></a>
-                        <a href="dodaj.php" class="btn btn-ramka"
+                        <a href="mapa.html#dodaj" data-dodaj class="btn btn-ramka"
                             >Dodaj zgłoszenie <span aria-hidden="true"></span
                         ></a>
                     </div>
@@ -165,7 +166,7 @@
                         Dodaj ogłoszenie, napisz, co znalazłeś, i zaznacz
                         lokalizację. Możesz też dołączyć zdjęcie przedmiotu.
                     </p>
-                    <a href="dodaj.php" class="btn btn-zielony"
+                    <a href="mapa.html#dodaj" data-dodaj class="btn btn-zielony"
                         >Dodaj zgłoszenie</a
                     >
                 </div>
@@ -178,7 +179,7 @@
                         Dzięki czatowi będzie można napisać do autora zgłoszenia
                         bez podawania numeru telefonu na stronie.
                     </p>
-                    <a href="czat.php" class="btn btn-ramka"
+                    <a href="konto.html#wiadomosci" class="btn btn-ramka"
                         >Przejdź do czatu</a
                     >
                 </div>
@@ -246,7 +247,7 @@
                         lub znalezienia przedmiotu.
                     </p>
                 </div>
-                <a href="dodaj.php" class="btn">Dodaj zgłoszenie</a>
+                <a href="mapa.html#dodaj" data-dodaj class="btn">Dodaj zgłoszenie</a>
             </section>
         </main>
 
@@ -260,6 +261,7 @@
                     <a href="#jak-to-dziala">Jak to działa</a>
                     <a href="#funkcje">Funkcje</a>
                     <a href="#kontakt">Kontakt</a>
+                    <a href="konto.html" class="link-konto">Zaloguj się</a>
                 </nav>
                 <span class="prawa">© <span id="year">2026</span> ZGUBA</span>
             </div>
@@ -291,5 +293,7 @@
             document.getElementById("year").textContent =
                 new Date().getFullYear();
         </script>
+        <script src="api.js"></script>
+        <script src="nav.js"></script>
     </body>
 </html>

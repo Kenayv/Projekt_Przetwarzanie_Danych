@@ -300,3 +300,14 @@ C:\Users\Student\Desktop\sigmoza_mp4\Projekt_Przetwarzanie_Danych\backend\src\ob
 C:\Users\Student\Desktop\sigmoza_mp4\Projekt_Przetwarzanie_Danych\backend\src\obj\Debug\net10.0\Src.pdb
 C:\Users\Student\Desktop\sigmoza_mp4\Projekt_Przetwarzanie_Danych\backend\src\obj\Debug\net10.0\Src.genruntimeconfig.cache
 C:\Users\Student\Desktop\sigmoza_mp4\Projekt_Przetwarzanie_Danych\backend\src\obj\Debug\net10.0\ref\Src.dll
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.csproj.AssemblyReference.cache
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.AssemblyInfoInputs.cache
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.AssemblyInfo.cs
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.dll
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\refint\Src.dll
+C:\Users\Lenovo\Downloads\Projekt_Przetwarzanie_Danych-main (1)\Projekt_Przetwarzanie_Danych-main\Backend\Src\obj\Debug\net10.0\Src.pdb

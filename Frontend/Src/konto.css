@@ -1,0 +1,42 @@
+[hidden]{display:none!important}
+.konto{padding:48px 0 80px}
+.karta-konta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;min-width:0}
+.waska{max-width:440px;margin:auto}
+.konto h2{margin:0 0 20px;letter-spacing:-.04em}
+.konto form{display:grid;gap:14px;max-width:480px}
+.konto label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.konto input{width:100%;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--paper)}
+.konto input[readonly]{color:var(--muted);background:var(--surface-medium)}
+.przelacznik{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:24px;background:var(--surface-hover);border-radius:12px}
+.przelacznik button,.zakladki a,.zakladki button{border:0;background:none;color:inherit;padding:10px 14px;border-radius:9px;font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.przelacznik button{text-align:center}
+.przelacznik .aktywny{background:var(--paper)}
+.uklad{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-top:24px;align-items:start}
+.zakladki{display:flex;flex-direction:column;gap:4px}
+.zakladki [aria-current]{background:var(--ink);color:var(--inverse-text)}
+.czat-uklad{display:grid;grid-template-columns:200px 1fr;gap:16px}
+#rozmowy button{display:block;width:100%;text-align:left;padding:10px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer}
+#rozmowy .aktywny{border-color:var(--ink)}
+#watek{display:flex;flex-direction:column;gap:8px;height:300px;overflow-y:auto;margin-bottom:12px}
+#watek p{margin:0;max-width:85%;align-self:flex-start;padding:9px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line);overflow-wrap:anywhere}
+#watek p.moja{align-self:flex-end;background:var(--ink);color:var(--inverse-text)}
+.konto #odpowiedz{display:flex;max-width:none}
+.status{min-height:1.4em;margin:16px 0 0;font-size:14px}
+@media(max-width:760px){.uklad,.czat-uklad{grid-template-columns:1fr}.zakladki{flex-direction:row;flex-wrap:wrap}.karta-konta{padding:22px}}
+
+.logowanie-karta{max-width:360px;margin:auto;padding:18px 30px 24px;border:1px solid var(--line-strong);border-radius:22px;background:var(--paper)}
+.logowanie-karta .przelacznik{margin:0 -12px 24px;padding:0;gap:0;background:var(--paper);border:1px solid #000;border-radius:99px}
+.logowanie-karta .przelacznik button{border-radius:99px;padding:6px}
+.logowanie-karta .przelacznik .aktywny{background:#000;color:#fff}
+.logowanie-karta h1{margin:0 0 6px;font-size:22px}
+.logowanie-karta form{gap:10px}
+.logowanie-karta input:not([type=checkbox]),.google,.robot{border:1px solid var(--line-strong);border-radius:13px}
+.konto .google{min-height:34px;background:var(--paper);font-size:12px;cursor:pointer;margin-top:12px}
+.konto .robot{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 18px;font-weight:400;font-size:12px}
+.konto .robot input{width:13px;min-height:13px;height:13px;margin:0}
+.glowny{justify-self:center;margin-top:12px;padding:8px 26px;border:0;border-radius:99px;background:#000;color:#fff;font-weight:700;cursor:pointer}
+.dol{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+.dol button{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer}
+.okno .naglowek{display:none}
+.okno .konto{width:100%;padding:0}
+.okno .logowanie-karta{border:0;padding-top:34px}

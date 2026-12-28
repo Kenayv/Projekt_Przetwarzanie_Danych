@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaloguj się | ZGUBA</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="konto.css">
+</head>
+<body>
+<header class="naglowek">
+  <div class="container gora">
+    <a href="index.html" class="logo">ZGUBA</a>
+    <a href="mapa.html" class="btn btn-czarny">Przeglądaj mapę</a>
+  </div>
+</header>
+<main class="container konto">
+  <section id="gosc" class="logowanie-karta">
+    <div class="przelacznik">
+      <button type="button" data-form="logowanie" class="aktywny">Logowanie</button>
+      <button type="button" data-form="rejestracja">Rejestracja</button>
+    </div>
+    <form id="logowanie">
+      <h1>Witaj ponownie!</h1>
+      <input name="email" type="email" placeholder="Login" aria-label="Login (adres e-mail)" autocomplete="username" required>
+      <input name="password" type="password" placeholder="Hasło" aria-label="Hasło" autocomplete="current-password" required>
+      <button type="button" class="google">Kontynuuj przy użyciu konta Google</button>
+      <label class="robot"><input type="checkbox" required> Nie jestem robotem</label>
+      <button class="glowny">Zaloguj się →</button>
+      <p class="dol">Nie masz konta? <button type="button" id="do-rejestracji">Zarejestruj się</button></p>
+    </form>
+    <form id="rejestracja" hidden>
+      <h1>Zarejestruj się</h1>
+      <input name="email" type="email" placeholder="Adres e-mail" aria-label="Adres e-mail" autocomplete="email" maxlength="255" required>
+      <input name="password" type="password" placeholder="Hasło" aria-label="Hasło" autocomplete="new-password" minlength="8" required>
+      <input name="password2" type="password" placeholder="Powtórz hasło" aria-label="Powtórz hasło" autocomplete="new-password" required>
+      <button type="button" class="google">Kontynuuj przy użyciu konta Google</button>
+      <label class="robot"><input type="checkbox" required> Nie jestem robotem</label>
+      <button class="glowny">Zarejestruj się →</button>
+    </form>
+    <p class="status" role="status"></p>
+  </section>
+
+  <section id="panel" hidden>
+    <h1 class="tytul" id="powitanie"></h1>
+    <div class="uklad">
+      <nav class="zakladki" aria-label="Konto">
+        <a href="#profil">Profil</a>
+        <a href="#wiadomosci">Wiadomości</a>
+        <a href="#zgloszenia">Moje zgłoszenia</a>
+        <a href="#ustawienia">Ustawienia</a>
+        <button type="button" id="wyloguj">Wyloguj się</button>
+      </nav>
+      <div class="karta-konta">
+        <form data-widok="profil" id="profil-form">
+          <h2>Profil</h2>
+          <label>Imię <input name="firstName" maxlength="100" required></label>
+          <label>Nazwisko <input name="lastName" maxlength="100" required></label>
+          <label>E-mail <input name="email" type="email" readonly></label>
+          <label>Telefon <input name="phoneNumber" type="tel" maxlength="20"></label>
+          <button class="btn btn-czarny">Zapisz profil</button>
+        </form>
+        <div data-widok="wiadomosci">
+          <h2>Wiadomości</h2>
+          <div class="czat-uklad">
+            <div id="rozmowy"></div>
+            <div>
+              <div id="watek" aria-live="polite"></div>
+              <form id="odpowiedz">
+                <input name="content" aria-label="Treść wiadomości" placeholder="Napisz wiadomość..." maxlength="2000" required>
+                <button class="btn btn-czarny">Wyślij</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div data-widok="zgloszenia">
+          <h2>Moje zgłoszenia</h2>
+          <p class="opis">Nie masz jeszcze zgłoszeń. Dodaj pierwsze na mapie.</p>
+          <p><a class="btn btn-ramka" href="mapa.html">Dodaj zgłoszenie</a></p>
+        </div>
+        <form data-widok="ustawienia" id="haslo-form">
+          <h2>Zmień hasło</h2>
+          <label>Obecne hasło <input name="current" type="password" autocomplete="current-password" required></label>
+          <label>Nowe hasło <input name="next" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="btn btn-czarny">Zmień hasło</button>
+        </form>
+        <p class="status" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="api.js"></script>
+<script src="nav.js"></script>
+<script src="konto.js"></script>
+</body>
+</html>
