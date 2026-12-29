@@ -10,6 +10,32 @@
     --znalezione: #238b6a;
     --wysokosc-menu: 76px;
 }
+/* Ciemny motyw z ustawień konta */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --czarny: #f2f2f2;
+    --ciemny: #c4c4c4;
+    --szary: #8d8d8d;
+    --linia: #333333;
+    --tlo: #252525;
+    --bialy: #181818;
+}
+:root[data-theme="dark"] :is(.przycisk.czarny, .btn-primary, .chat-send, .popup-btn-chat):hover {
+    background: #d5d5d5;
+}
+:root[data-theme="dark"] .panel-lokalizacji {
+    background: #181818f2;
+}
+:root[data-theme="dark"] .lokalizacja-przyciski img {
+    filter: grayscale(1) brightness(1.7) contrast(3) invert(1);
+    mix-blend-mode: screen;
+}
+:root[data-theme="dark"] .mapboxgl-popup-content {
+    background: var(--bialy);
+}
+:root[data-theme="dark"] .mapboxgl-popup-tip {
+    filter: invert(0.9);
+}
 * {
     box-sizing: border-box;
     font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -58,12 +84,25 @@ a {
     gap: 27px;
     margin-left: auto;
 }
-.nawigacja a {
+.nawigacja a,
+.nawigacja-konto button {
     font-size: 14px;
     font-weight: 600;
     color: var(--ciemny);
 }
-.nawigacja a:hover {
+.nawigacja-konto {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+.nawigacja-konto button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    white-space: nowrap;
+}
+.nawigacja a:hover,
+.nawigacja-konto button:hover {
     color: var(--czarny);
 }
 .konto {
@@ -135,6 +174,62 @@ a {
 .konto-lista a:hover {
     background: var(--tlo);
 }
+.konto-lista button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    font-size: 13px;
+}
+.konto-lista button:hover { background: var(--tlo); }
+.konto-menu summary {
+    max-width: 220px;
+}
+#konto-nazwa { overflow: hidden; text-overflow: ellipsis; }
+.kropka-powiadomienia {
+    display: inline-block;
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--zgubione);
+    vertical-align: middle;
+}
+.konto-uwaga, .konto-komunikat {
+    margin: 0;
+    color: var(--ciemny);
+    font-size: 13px;
+}
+.konto-komunikat:not(:empty) { color: #a3313a; }
+.konto-link {
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    color: var(--ciemny);
+}
+.zarzadzanie-lista { padding: 20px; }
+.zarzadzanie-wiersz {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linia);
+    overflow-wrap: anywhere;
+}
+.zarzadzanie-akcje { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.powiadomienie {
+    position: fixed;
+    z-index: 1100;
+    right: 20px;
+    bottom: 20px;
+    max-width: min(400px, calc(100vw - 40px));
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--czarny);
+    color: var(--bialy);
+    box-shadow: 0 8px 24px #0003;
+}
+[hidden] { display: none !important; }
 .strona {
     position: relative;
     display: flex;
@@ -344,7 +439,7 @@ a {
     cursor: crosshair;
 }
 #mapa::after {
-    content: "💡 Klik prawy: dodaj ogłoszenie";
+    content: "💡 Kliknij dwukrotnie prawym przyciskiem, aby dodać zgłoszenie";
     position: absolute;
     bottom: 20px;
     left: 50%;
@@ -529,11 +624,10 @@ a {
     z-index: 1;
     bottom: 20px;
     left: 20px;
-    background: var(--bialy);
-    border: 1px solid var(--linia);
-    border-radius: 10px;
-    padding: 12px 14px;
-    box-shadow: 0 4px 18px #17171712;
+    background: #fffffff2;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 3px 14px #17171714;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -542,8 +636,8 @@ a {
 .lokalizacja-info {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    min-width: 150px;
+    gap: 4px;
+    min-width: 0;
 }
 
 .lokalizacja-status {
@@ -561,18 +655,12 @@ a {
     height: 8px;
     background: #4CAF50;
     border-radius: 50%;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
 }
 
 .lokalizacja-wspolrzedne {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-wrap: wrap;
+    gap: 8px;
     font-size: 11px;
     color: var(--szary);
 }
@@ -586,21 +674,27 @@ a {
     width: 36px;
     height: 36px;
     padding: 0;
-    border: 1px solid var(--linia);
+    border: 0;
     border-radius: 8px;
-    background: var(--bialy);
+    background: transparent;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    transition: all 0.2s ease;
+    transition: background 0.2s ease;
 }
 
 .lokalizacja-przyciski button:hover {
     background: var(--tlo);
-    border-color: var(--szary);
-    transform: scale(1.05);
+}
+.lokalizacja-przyciski img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.7) contrast(3);
+    mix-blend-mode: multiply;
 }
 
 /* Modal zgłoszenia */
@@ -772,6 +866,9 @@ a {
 .btn-secondary:hover {
     background: var(--linia);
 }
+@media (max-width: 1350px) {
+    #mapa::after { display: none; }
+}
 @media (max-width: 1050px) {
     .naglowek {
         gap: 12px;
@@ -780,6 +877,7 @@ a {
     .nawigacja {
         gap: 14px;
     }
+    .nawigacja-konto { gap: 14px; }
     .panel {
         width: 350px;
         flex-basis: 350px;
@@ -803,6 +901,21 @@ a {
     }
     .nawigacja a:first-child {
         display: none;
+    }
+    body.zalogowany {
+        --wysokosc-menu: 106px;
+    }
+    body.zalogowany .naglowek {
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 5px 12px;
+    }
+    body.zalogowany .logo { order: 1; }
+    body.zalogowany .konto-menu { order: 2; margin-left: auto; }
+    body.zalogowany .nawigacja {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
     }
     .konto .przycisk {
         padding: 10px;
@@ -859,30 +972,32 @@ a {
     .konto {
         margin-left: auto;
     }
+    .konto-menu { margin-left: auto; }
+    .konto-menu summary { max-width: 170px; }
     
     .panel-lokalizacji {
-        bottom: 12px;
-        left: 12px;
-        right: 12px;
-        flex-wrap: wrap;
+        bottom: 8px;
+        left: 8px;
+        max-width: calc(100% - 54px);
+        gap: 4px;
+        padding: 8px;
     }
     
     .lokalizacja-info {
-        min-width: 120px;
-        order: 1;
+        flex: 1 1 auto;
     }
     
     .lokalizacja-przyciski {
-        order: 2;
-        width: 100%;
-        gap: 8px;
-        margin-top: 8px;
+        flex: 0 0 auto;
+        gap: 0;
     }
     
     .lokalizacja-przyciski button {
-        flex: 1;
-        height: 40px;
+        width: 30px;
+        height: 32px;
+        font-size: 15px;
     }
+    .lokalizacja-wspolrzedne { gap: 4px; font-size: 10px; }
     
     .modal-content {
         width: 95%;

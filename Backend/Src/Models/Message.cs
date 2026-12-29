@@ -19,4 +19,7 @@ public class Message
 
     public DateTime SentAt { get; set; } = DateTime.UtcNow;
     public DateTime? ReadAt { get; set; }
+
+    public bool HiddenBySender { get; set; }
+    public bool HiddenByReceiver { get; set; }
 }

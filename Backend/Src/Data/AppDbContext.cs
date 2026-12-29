@@ -9,6 +9,7 @@ public class AppDbContext : DbContext
     public DbSet<Listing> Listings => Set<Listing>();
     public DbSet<Message> Messages => Set<Message>();
     public DbSet<UserSettings> UserSettings => Set<UserSettings>();
+    public DbSet<ArchivedChat> ArchivedChats => Set<ArchivedChat>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,11 +21,23 @@ public class AppDbContext : DbContext
             .HasIndex(c => c.Name)
             .IsUnique();
 
+        modelBuilder.Entity<Category>()
+            .HasIndex(c => c.Slug)
+            .IsUnique();
+
         modelBuilder.Entity<Listing>()
             .Property(l => l.Type).HasConversion<string>();
 
         modelBuilder.Entity<Listing>()
             .Property(l => l.Status).HasConversion<string>();
+
+        modelBuilder.Entity<Listing>()
+            .HasIndex(l => new { l.UserId, l.ImportKey })
+            .IsUnique();
+
+        modelBuilder.Entity<ArchivedChat>()
+            .HasIndex(a => new { a.UserId, a.ImportKey })
+            .IsUnique();
 
         modelBuilder.Entity<UserSettings>()
             .HasKey(s => s.UserId);
@@ -39,7 +52,7 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(m => m.SenderId)
             .OnDelete(DeleteBehavior.Restrict);
-            
+
         modelBuilder.Entity<Message>()
             .HasOne(m => m.Receiver)
             .WithMany()

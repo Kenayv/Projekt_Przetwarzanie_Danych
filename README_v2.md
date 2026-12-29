@@ -48,7 +48,6 @@ Projekt_Przetwarzanie_Danych-main/
 │       ├── mapa.js                 ← 🔄 ZAKTUALIZOWANY
 │       ├── mapa.css                ← 🔄 ZAKTUALIZOWANY
 │       ├── index.html
-│       ├── chat.html
 │       ├── filtry.js
 │       └── assets/
 │           ├── markery/

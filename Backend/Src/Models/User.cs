@@ -23,7 +23,7 @@ public class User
     [MaxLength(20)]
     public string? PhoneNumber { get; set; }
 
-    public UserSettings Settings { get; set; }
+    public UserSettings? Settings { get; set; }
     public List<Listing> Listings { get; set; } = new();
 
 }

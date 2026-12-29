@@ -24,12 +24,16 @@
 	EventDate
 	ExpiresAt
 	CreatedAt
--MOŻE-	EventCity NULLABLE (gdzie zgubiono, nazwa moze do zmiany)
+	EventCity NULLABLE
+	Voivodeship NULLABLE
+	ImportKey NULLABLE, UNIQUE(UserId, ImportKey)
 	
 
 [Categories]
 	Id PK
 	Name UNIQUE
+	Slug UNIQUE
+	IconName NULLABLE
 	Description NULLABLE
 
 [Messages]
@@ -40,6 +44,15 @@
 	Content
 	SentAt
 	ReadAt NULLABLE
+	HiddenBySender
+	HiddenByReceiver
+
+[ArchivedChats]
+	Id PK
+	UserId FK(Users.Id)
+	ImportKey UNIQUE(UserId, ImportKey)
+	Title
+	MessagesJson
 
 [UserSettings]
 	UserId PK, FK(Users.Id)

@@ -36,8 +36,22 @@
             <a class="logo" href="index.html">ZGUBA.</a>
             <nav class="nawigacja" aria-label="Menu główne">
                 <a href="index.html">Strona główna</a>
-                <a href="mapa.html">Mapa</a>
+                <div class="nawigacja-konto" id="nawigacja-konto" hidden>
+                    <button type="button" id="nawigacja-zgloszenia">Moje zgłoszenia</button>
+                    <button type="button" id="nawigacja-wiadomosci">Wiadomości <span class="kropka-powiadomienia" id="nawigacja-nowe" aria-label="Nieprzeczytane wiadomości" hidden></span></button>
+                </div>
             </nav>
+            <div class="konto" id="konto-gosc">
+                <button class="przycisk" type="button" id="pokaz-logowanie">Zaloguj się</button>
+                <button class="przycisk czarny" type="button" id="pokaz-rejestracje">Zarejestruj się</button>
+            </div>
+            <details class="konto-menu" id="konto-menu" hidden>
+                <summary class="przycisk" id="konto-email"><span id="konto-nazwa"></span></summary>
+                <div class="konto-lista">
+                    <button type="button" id="pokaz-ustawienia">Ustawienia</button>
+                    <button type="button" id="wyloguj">Wyloguj się</button>
+                </div>
+            </details>
         </header>
 
         <main class="strona">
@@ -111,13 +125,10 @@
                     </div>
                     <div class="lokalizacja-przyciski">
                         <button id="btnCentruj" type="button" title="Wycentruj mapę na moją lokalizację" aria-label="Wycentruj lokalizację">
-                            🎯
-                        </button>
-                        <button id="btnUdostepnij" type="button" title="Udostępnij moją lokalizację" aria-label="Udostępnij lokalizację">
-                            📍
+                            <img src="assets/icons/centruj.png" alt="" />
                         </button>
                         <button id="btnZgloszenie" type="button" title="Dodaj zgłoszenie w mojej lokalizacji" aria-label="Dodaj zgłoszenie">
-                            ➕
+                            <img src="assets/icons/dodajOgloszenie.png" alt="" />
                         </button>
                     </div>
                 </div>
@@ -173,7 +184,7 @@
                             <option value="okulary">Okulary</option>
                             <option value="ubrania">Ubrania i obuwie</option>
                             <option value="akcesoria">Akcesoria mody</option>
-                            <option value="książki">Książki i czasopisma</option>
+                            <option value="ksiazki">Książki i czasopisma</option>
                             <option value="sport">Artykuły sportowe</option>
                             <option value="instrument">Instrument muzyczny</option>
                             <option value="inne">Inne przedmioty</option>
@@ -210,12 +221,57 @@
                     </div>
 
                     <div class="form-akcje">
-                        <button type="submit" class="btn-primary">Dodaj zgłoszenie</button>
+                        <button type="submit" class="btn-primary" id="zglZapisz">Dodaj zgłoszenie</button>
                         <button type="button" class="btn-secondary" id="btnAnuluj">Anuluj</button>
                     </div>
                 </form>
             </div>
         </div>
+
+        <div id="modalKonto" class="modal" role="dialog" aria-modal="true" aria-labelledby="kontoTytul">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="kontoTytul">Logowanie</h2>
+                    <button type="button" class="modal-zamknij" data-zamknij-konto aria-label="Zamknij okno">×</button>
+                </div>
+                <form id="formKonto" class="modal-form">
+                    <div class="form-grupa"><label for="kontoEmail">E-mail</label><input id="kontoEmail" type="email" autocomplete="email" required /></div>
+                    <div class="form-grupa" id="grupaHaslo"><label for="kontoHaslo">Hasło</label><input id="kontoHaslo" type="password" autocomplete="current-password" minlength="8" /></div>
+                    <div class="form-grupa" id="grupaPowtorz" hidden><label for="kontoPowtorz">Powtórz hasło</label><input id="kontoPowtorz" type="password" autocomplete="new-password" minlength="8" /></div>
+                    <p id="kontoKomunikat" class="konto-komunikat" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn-primary" id="kontoSubmit">Zaloguj się</button>
+                    <button type="button" class="konto-link" id="przypomnijHaslo">Nie pamiętasz hasła?</button>
+                </form>
+            </div>
+        </div>
+        <div id="modalZarzadzanie" class="modal" role="dialog" aria-modal="true" aria-labelledby="zarzadzanieTytul">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="zarzadzanieTytul"></h2>
+                    <button type="button" class="modal-zamknij" data-zamknij-zarzadzanie aria-label="Zamknij okno">×</button>
+                </div>
+                <div id="zarzadzanieLista" class="zarzadzanie-lista"></div>
+            </div>
+        </div>
+        <div id="modalUstawienia" class="modal" role="dialog" aria-modal="true" aria-labelledby="ustawieniaTytul">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="ustawieniaTytul">Ustawienia</h2>
+                    <button type="button" class="modal-zamknij" data-zamknij-ustawienia aria-label="Zamknij okno">×</button>
+                </div>
+                <div class="modal-form">
+                    <div class="form-grupa">
+                        <label for="ustawieniaMotyw">Motyw</label>
+                        <select id="ustawieniaMotyw">
+                            <option value="light">Jasny</option>
+                            <option value="dark">Ciemny</option>
+                            <option value="system">Zgodny z systemem</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="powiadomienie" class="powiadomienie" role="status" aria-live="polite" hidden></div>
 
         <!-- Okienko czatu – otwiera się tylko po kliknięciu „Wyślij wiadomość” w ogłoszeniu -->
         <div
@@ -255,90 +311,13 @@
             </form>
         </div>
 
-        <script>
-            (function () {
-                const chatWidget = document.getElementById("chatWidget");
-                const chatMinimize = document.getElementById("chatMinimize");
-                const chatTitle = document.getElementById("chatTitle");
-                const chatSubtitle = document.getElementById("chatSubtitle");
-                const form = document.getElementById("chatForm");
-                const message = document.getElementById("message");
-                const messageArea = document.getElementById("messageArea");
-
-                let aktywnyPokoj = null;
-
-                function kluczPokoju(pokoj) {
-                    return `zguba_chat_${pokoj}`;
-                }
-
-                function pobierzWiadomosci(pokoj) {
-                    try {
-                        return (
-                            JSON.parse(
-                                localStorage.getItem(kluczPokoju(pokoj)),
-                            ) || []
-                        );
-                    } catch {
-                        return [];
-                    }
-                }
-
-                function zapiszWiadomosc(pokoj, tekst) {
-                    const historia = pobierzWiadomosci(pokoj);
-                    historia.push({ tekst, moja: true, czas: Date.now() });
-                    localStorage.setItem(
-                        kluczPokoju(pokoj),
-                        JSON.stringify(historia),
-                    );
-                }
-
-                function pokazWiadomosc(tekst, moja) {
-                    const msg = document.createElement("p");
-                    msg.className = moja ? "message message-own" : "message";
-                    msg.textContent = tekst;
-                    messageArea.appendChild(msg);
-                    messageArea.scrollTop = messageArea.scrollHeight;
-                }
-
-                function otworzCzatDoUzytkownika(item) {
-                    const id = String(item.id ?? item.title ?? "");
-                    if (!id) return;
-
-                    aktywnyPokoj = `ogloszenie_${id}`;
-                    chatTitle.textContent = item.author ?? `Ogłoszenie #${id}`;
-                    chatSubtitle.textContent = item.title;
-
-                    messageArea.replaceChildren();
-                    const historia = pobierzWiadomosci(aktywnyPokoj);
-                    historia.forEach((w) => pokazWiadomosc(w.tekst, w.moja));
-
-                    chatWidget.classList.remove("chat-hidden");
-                    messageArea.scrollTop = messageArea.scrollHeight;
-                    message.focus();
-                }
-
-                function zamknijCzat() {
-                    chatWidget.classList.add("chat-hidden");
-                }
-
-                window.otworzCzatDoUzytkownika = otworzCzatDoUzytkownika;
-                chatMinimize.addEventListener("click", zamknijCzat);
-
-                form.addEventListener("submit", (e) => {
-                    e.preventDefault();
-                    const tekst = message.value.trim();
-                    if (!tekst || !aktywnyPokoj) return;
-
-                    zapiszWiadomosc(aktywnyPokoj, tekst);
-                    pokazWiadomosc(tekst, true);
-                    message.value = "";
-                    message.focus();
-                });
-            })();
-        </script>
         <script src="https://api.mapbox.com/mapbox-gl-js/v3.17.0/mapbox-gl.js"></script>
         <script src="mapbox.local.js" defer></script>
         <script src="filtry.js" defer></script>
+        <script src="api.js" defer></script>
+        <script src="konto.js" defer></script>
+        <script src="wiadomosci.js" defer></script>
+        <script src="import.js" defer></script>
         <script src="mapa.js" defer></script>
     </body>
 </html>

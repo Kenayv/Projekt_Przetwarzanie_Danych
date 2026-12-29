@@ -43,11 +43,9 @@ if (
     const filtry = document.getElementById("filtry");
 
     // Elementy lokalizacji
-    const panelLokalizacji = document.getElementById("panelLokalizacji");
     const statusLokalizacji = document.getElementById("statusLokalizacji");
     const wspolrzedneLokalizacji = document.getElementById("wspolrzedneLokalizacji");
     const btnCentruj = document.getElementById("btnCentruj");
-    const btnUdostepnij = document.getElementById("btnUdostepnij");
     const btnZgloszenie = document.getElementById("btnZgloszenie");
     
     // Elementy modala
@@ -66,6 +64,15 @@ if (
     let aktywneMarkery = [];
     let biezacaLokalizacja = { lat: null, lon: null, miasto: null };
     let markerUzytkownika = null;
+    let edytowaneId = null;
+    let poprzedniPrawyKlik = null;
+    let numerOdswiezenia = 0;
+    let ostatnieGeokodowanie = null;
+    let numerGeokodowania = 0;
+
+    function maLokalizacje() {
+        return Number.isFinite(biezacaLokalizacja.lat) && Number.isFinite(biezacaLokalizacja.lon);
+    }
 
     const ikonyKategorii = {
         zwierzeta: "01_zwierzeta_domowe.png",
@@ -167,13 +174,13 @@ if (
 
     // Funkcje obsługi lokalizacji
     function uaktualnijPanelLokalizacji() {
-        if (biezacaLokalizacja.lat && biezacaLokalizacja.lon) {
+        if (maLokalizacje()) {
             statusLokalizacji.textContent = "Moja lokalizacja (na żywo)";
             wspolrzedneLokalizacji.innerHTML = `
                 <span>Lat: ${biezacaLokalizacja.lat.toFixed(4)}</span>
                 <span>Lon: ${biezacaLokalizacja.lon.toFixed(4)}</span>
             `;
-            if (biezacaLokalizacja.miasto) {
+            if (biezacaLokalizacja.miasto && !modalZgloszenie.classList.contains("pokazany")) {
                 zglMiasto.value = biezacaLokalizacja.miasto;
             }
         } else {
@@ -190,7 +197,7 @@ if (
         // WAŻNE: Nie nadpisuj współrzędnych jeśli już są ustawione (np. z prawy klik)
         const juzMaWspolrzedne = zglLat.value && zglLon.value;
         
-        if (!juzMaWspolrzedne && biezacaLokalizacja.lat && biezacaLokalizacja.lon) {
+        if (!juzMaWspolrzedne && maLokalizacje()) {
             zglLat.value = biezacaLokalizacja.lat;
             zglLon.value = biezacaLokalizacja.lon;
             zglLokalizacjaText.textContent = `Moja lokalizacja: ${biezacaLokalizacja.lat.toFixed(4)}, ${biezacaLokalizacja.lon.toFixed(4)}`;
@@ -202,7 +209,7 @@ if (
     }
 
     function pokazMarkerUzytkownika() {
-        if (!biezacaLokalizacja.lat || !biezacaLokalizacja.lon) return;
+        if (!maLokalizacje()) return;
         
         if (markerUzytkownika) markerUzytkownika.remove();
         
@@ -234,6 +241,7 @@ if (
                 biezacaLokalizacja.lon = position.coords.longitude;
                 uaktualnijPanelLokalizacji();
                 pokazMarkerUzytkownika();
+                pobierzMiastoZLokalizacji();
             },
             (error) => {
                 console.warn("Błąd lokalizacji:", error);
@@ -245,27 +253,38 @@ if (
                 maximumAge: 0,
             }
         );
-
-        pobierzMiastoZLokalizacji();
     }
 
     function pobierzMiastoZLokalizacji() {
-        if (!biezacaLokalizacja.lat || !biezacaLokalizacja.lon) return;
-        
-        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${biezacaLokalizacja.lat}&lon=${biezacaLokalizacja.lon}`;
-        
-        fetch(url)
-            .then(res => res.json())
-            .then(data => {
-                biezacaLokalizacja.miasto = data.address?.city || data.address?.town || data.address?.village || "Nieznane";
+        if (!maLokalizacje()) return;
+        const { lat, lon } = biezacaLokalizacja;
+        if (ostatnieGeokodowanie &&
+            Math.abs(ostatnieGeokodowanie.lat - lat) < 0.01 &&
+            Math.abs(ostatnieGeokodowanie.lon - lon) < 0.01) return;
+        ostatnieGeokodowanie = { lat, lon };
+        biezacaLokalizacja.miasto = null;
+        const numer = ++numerGeokodowania;
+        miastoZeWspolrzednych(lat, lon)
+            .then((miasto) => {
+                if (numer !== numerGeokodowania) return;
+                biezacaLokalizacja.miasto = miasto;
                 uaktualnijPanelLokalizacji();
             })
-            .catch(err => console.warn("Nie udało się pobrać miasta:", err));
+            .catch((err) => console.warn("Nie udało się pobrać miasta:", err));
+    }
+
+    async function miastoZeWspolrzednych(lat, lon) {
+        const odpowiedz = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`,
+        );
+        if (!odpowiedz.ok) throw new Error(`HTTP ${odpowiedz.status}`);
+        const { address } = await odpowiedz.json();
+        return address?.city || address?.town || address?.village || null;
     }
 
     // Obsługa przycisków lokalizacji
     btnCentruj.addEventListener("click", () => {
-        if (biezacaLokalizacja.lat && biezacaLokalizacja.lon) {
+        if (maLokalizacje()) {
             mapa.flyTo({
                 center: [biezacaLokalizacja.lon, biezacaLokalizacja.lat],
                 zoom: 16,
@@ -274,85 +293,76 @@ if (
         }
     });
 
-    btnUdostepnij.addEventListener("click", () => {
-        if (!biezacaLokalizacja.lat || !biezacaLokalizacja.lon) {
-            alert("Nie można udostępnić lokalizacji - dane niedostępne");
-            return;
-        }
+    function przygotujNoweZgloszenie() {
+        edytowaneId = null;
+        formZgloszenie.reset();
+        document.getElementById("modalTytul").textContent = "Dodaj zgłoszenie";
+        document.getElementById("zglZapisz").textContent = "Dodaj zgłoszenie";
+        zglLokalizacjaText.textContent = "Lokalizacja: --";
+    }
 
-        const link = `https://maps.google.com/?q=${biezacaLokalizacja.lat},${biezacaLokalizacja.lon}`;
-        const tekst = `Moja lokalizacja: ${biezacaLokalizacja.lat.toFixed(4)}, ${biezacaLokalizacja.lon.toFixed(4)}`;
-
-        if (navigator.share) {
-            navigator.share({
-                title: "Moja lokalizacja",
-                text: tekst,
-                url: link,
-            }).catch(err => console.log("Błąd udostępniania:", err));
-        } else {
-            navigator.clipboard.writeText(link);
-            alert("Link skopiowany do schowka:\n" + link);
-        }
-    });
+    function wymagajKonta() {
+        if (window.kontoApi.uzytkownik()) return true;
+        window.kontoApi.wymagajLogowania("Zaloguj się, aby dodać zgłoszenie.");
+        return false;
+    }
 
     btnZgloszenie.addEventListener("click", () => {
+        if (!wymagajKonta()) return;
+        przygotujNoweZgloszenie();
+        if (biezacaLokalizacja.miasto) zglMiasto.value = biezacaLokalizacja.miasto;
         uaktualnijFormularz();
         modalZgloszenie.classList.add("pokazany");
     });
 
-    // Prawy klik na mapę - dodaj ogłoszenie z współrzędnymi
     mapa.on("contextmenu", (e) => {
         e.preventDefault();
-        
-        // Pobierz współrzędne z kliknięcia
+        e.originalEvent?.preventDefault();
+        const teraz = Date.now();
+        const poprzedni = poprzedniPrawyKlik;
+        poprzedniPrawyKlik = { czas: teraz, x: e.point.x, y: e.point.y };
+        if (!poprzedni || teraz - poprzedni.czas > 500 ||
+            Math.hypot(e.point.x - poprzedni.x, e.point.y - poprzedni.y) > 10) return;
+        poprzedniPrawyKlik = null;
+        if (!wymagajKonta()) return;
+
         const { lng, lat } = e.lngLat;
-        
-        // Wstaw do formularza
-        document.getElementById("zglLat").value = lat.toFixed(6);
-        document.getElementById("zglLon").value = lng.toFixed(6);
-        document.getElementById("zglLokalizacjaText").textContent = 
-            `📍 ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
-        
-        // Pobierz miasto z tych współrzędnych
-        const urlReverse = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`;
-        fetch(urlReverse)
-            .then(res => res.json())
-            .then(data => {
-                const miasto = data.address?.city || data.address?.town || data.address?.village || "Nieznane";
-                document.getElementById("zglMiasto").value = miasto;
-            })
-            .catch(err => console.warn("Błąd reverse geocoding:", err));
-        
-        // Ustaw dzisiejszą datę
-        const dzisiaj = new Date().toISOString().split('T')[0];
-        document.getElementById("zglData").value = dzisiaj;
-        
-        // Otwórz modal
+        przygotujNoweZgloszenie();
+        zglLat.value = String(lat);
+        zglLon.value = String(lng);
+        zglLokalizacjaText.textContent = `📍 ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
         uaktualnijFormularz();
         modalZgloszenie.classList.add("pokazany");
+
+        miastoZeWspolrzednych(lat, lng)
+            .then((miasto) => {
+                if (edytowaneId === null && zglLat.value === String(lat) &&
+                    zglLon.value === String(lng) && !zglMiasto.value) {
+                    zglMiasto.value = miasto ?? "";
+                }
+            })
+            .catch((err) => {
+                console.warn("Błąd reverse geocoding:", err);
+                window.kontoApi.powiadom("Nie udało się ustalić miasta. Wpisz je ręcznie.");
+            });
     });
 
-    btnZamknijModal.addEventListener("click", () => {
+    function zamknijModal() {
         modalZgloszenie.classList.remove("pokazany");
-    });
+    }
 
-    btnAnuluj.addEventListener("click", () => {
-        modalZgloszenie.classList.remove("pokazany");
-    });
-
+    btnZamknijModal.addEventListener("click", zamknijModal);
+    btnAnuluj.addEventListener("click", zamknijModal);
     modalZgloszenie.addEventListener("click", (e) => {
-        if (e.target === modalZgloszenie) {
-            modalZgloszenie.classList.remove("pokazany");
-        }
+        if (e.target === modalZgloszenie) zamknijModal();
     });
 
-    formZgloszenie.addEventListener("submit", (e) => {
+    formZgloszenie.addEventListener("submit", async (e) => {
         e.preventDefault();
         
         const dane = {
             type: document.getElementById("zglTyp").value,
             category: document.getElementById("zglKategoria").value,
-            category_name: document.getElementById("zglKategoria").value,
             title: document.getElementById("zglTytul").value,
             description: document.getElementById("zglOpis").value,
             date: document.getElementById("zglData").value,
@@ -361,64 +371,74 @@ if (
             longitude: parseFloat(document.getElementById("zglLon").value),
         };
 
-        // Dodaj do lokalnego magazynu
-        let wszystkieZgloszenia = [];
-        try {
-            const plik = localStorage.getItem("wszystkie_zgloszenia");
-            wszystkieZgloszenia = plik ? JSON.parse(plik) : [];
-        } catch (err) {
-            console.warn("Błąd odczytu magazynu:", err);
+        if (!Number.isFinite(dane.latitude) || !Number.isFinite(dane.longitude) ||
+            Math.abs(dane.latitude) > 90 || Math.abs(dane.longitude) > 180) {
+            window.kontoApi.powiadom("Wybierz lokalizację na mapie lub udostępnij swoją lokalizację.");
+            return;
         }
 
-        dane.id = Math.max(...wszystkieZgloszenia.map(z => z.id || 0), 0) + 1;
-        wszystkieZgloszenia.push(dane);
-        localStorage.setItem("wszystkie_zgloszenia", JSON.stringify(wszystkieZgloszenia));
+        if (!wymagajKonta()) return;
 
-        // Wyślij na backend
-        wyslijZgloszeniaNaBackend(dane);
+        const zapisz = document.getElementById("zglZapisz");
+        if (zapisz.disabled) return;
+        zapisz.disabled = true;
+        const id = edytowaneId;
+        try {
+            await window.api(id === null ? "listings" : `listings/${id}`, {
+                method: id === null ? "POST" : "PUT",
+                body: dane,
+            });
+        } catch (err) {
+            console.error("Błąd zapisu zgłoszenia:", err);
+            window.kontoApi.powiadom(`Nie udało się zapisać zgłoszenia. ${err.message}`);
+            return;
+        } finally {
+            zapisz.disabled = false;
+        }
 
-        console.log("✅ Nowe ogłoszenie dodane:", dane);
-        alert("Zgłoszenie dodane pomyślnie!");
+        window.kontoApi.powiadom(id === null ? "Zgłoszenie dodane." : "Zgłoszenie zaktualizowane.");
+        edytowaneId = null;
+        wybranyTyp = dane.type;
         formZgloszenie.reset();
-        modalZgloszenie.classList.remove("pokazany");
+        zamknijModal();
         
         // Przeładuj zgłoszenia
         pobierzZgloszenia();
     });
 
-    function wyslijZgloszeniaNaBackend(dane) {
-        const payload = {
-            type: dane.type,
-            category: dane.category,
-            title: dane.title,
-            description: dane.description,
-            date: dane.date,
-            city: dane.city,
-            latitude: dane.latitude,
-            longitude: dane.longitude
-        };
-
-        fetch("http://localhost:5000/listing", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload)
-        })
-            .then(res => {
-                if (!res.ok) {
-                    throw new Error(`HTTP ${res.status}`);
-                }
-                return res.json();
-            })
-            .then(data => {
-                console.log("✅ Ogłoszenie zapisane na serwerze:", data);
-            })
-            .catch(err => {
-                console.warn("⚠️ Nie udało się wysłać na backend (spróbuję później):", err);
-                // Ogłoszenie jest już w localStorage, więc nie tracimy danych
-            });
-    }
+    window.zarzadzajMapa = {
+        pokaz(item) {
+            wybranyTyp = item.type;
+            odswiez();
+            mapa.flyTo({ center: [item.longitude, item.latitude], zoom: Math.max(mapa.getZoom(), 15.5), essential: true });
+        },
+        edytuj(item) {
+            if (!item.mine) {
+                window.kontoApi.powiadom("Nie możesz edytować tego zgłoszenia.");
+                return;
+            }
+            przygotujNoweZgloszenie();
+            edytowaneId = item.id;
+            document.getElementById("modalTytul").textContent = "Edytuj zgłoszenie";
+            document.getElementById("zglZapisz").textContent = "Zapisz zmiany";
+            document.getElementById("zglTyp").value = item.type;
+            document.getElementById("zglKategoria").value = item.category;
+            document.getElementById("zglTytul").value = item.title;
+            document.getElementById("zglOpis").value = item.description;
+            zglData.value = item.date.length === 10 ? `${item.date}T00:00` : item.date.slice(0, 16);
+            zglMiasto.value = item.city;
+            zglLat.value = item.latitude;
+            zglLon.value = item.longitude;
+            zglLokalizacjaText.textContent = `📍 ${item.latitude}, ${item.longitude}`;
+            modalZgloszenie.classList.add("pokazany");
+        },
+        odswiez() { void pobierzZgloszenia(); },
+    };
+    window.addEventListener("konto-zmienione", () => {
+        edytowaneId = null;
+        modalZgloszenie.classList.remove("pokazany");
+        void pobierzZgloszenia();
+    });
 
     function sciezkaIkony(item) {
         const plik = ikonyKategorii[znajdzKategorie(item)];
@@ -470,7 +490,8 @@ if (
                     item.title,
                     item.description,
                     item.city,
-                    item.category ?? item.category_name ?? "",
+                    item.category ?? "",
+                    item.category_name,
                 ].some((wartosc) =>
                     String(wartosc || "").toLocaleLowerCase("pl").includes(tekst),
                 );
@@ -523,16 +544,6 @@ if (
             const elementMarkera = stworzMarker(item);
             const popup = document.createElement("div");
 
-            const btnNapisz = document.createElement("button");
-            btnNapisz.type = "button";
-            btnNapisz.className = "popup-btn-chat";
-            btnNapisz.textContent = "Wyślij wiadomość";
-            btnNapisz.addEventListener("click", () => {
-                if (window.otworzCzatDoUzytkownika) {
-                    window.otworzCzatDoUzytkownika(item);
-                }
-            });
-
             popup.append(
                 tekstElement("div", "popup-typ", item.type),
                 tekstElement("h3", "popup-tytul", item.title),
@@ -545,10 +556,16 @@ if (
                 tekstElement(
                     "div",
                     "popup-meta",
-                    `${item.city} · ${item.date}`,
+                    `${item.city} · ${item.date.replace("T", " ")}`,
                 ),
-                btnNapisz,
             );
+
+            if (!item.mine) {
+                const btnNapisz = tekstElement("button", "popup-btn-chat", "Wyślij wiadomość");
+                btnNapisz.type = "button";
+                btnNapisz.addEventListener("click", () => window.otworzCzatDoUzytkownika?.(item));
+                popup.append(btnNapisz);
+            }
 
             const marker = new mapboxgl.Marker({
                 element: elementMarkera,
@@ -581,7 +598,7 @@ if (
                 tekstElement(
                     "div",
                     "szczegoly",
-                    `${item.date} · ${item.city}`,
+                    `${item.date.replace("T", " ")} · ${item.city}`,
                 ),
             );
             wiersz.append(ikona, szczegoly);
@@ -597,66 +614,21 @@ if (
     }
 
     async function pobierzZgloszenia() {
+        const numer = ++numerOdswiezenia;
         try {
-            // Pobierz z lokalnego magazynu
-            let daneLokalne = [];
-            try {
-                const plik = localStorage.getItem("wszystkie_zgloszenia");
-                daneLokalne = plik ? JSON.parse(plik) : [];
-            } catch (err) {
-                console.warn("Błąd odczytu magazynu:", err);
-            }
-
-            // Pobierz z pliku JSON
-            let daneZPliku = [];
-            try {
-                const odpowiedz = await fetch("./zgloszenia.json");
-                if (odpowiedz.ok) {
-                    daneZPliku = await odpowiedz.json();
-                    if (!Array.isArray(daneZPliku)) {
-                        daneZPliku = [];
-                    }
-                } else {
-                    console.warn("Błąd HTTP:", odpowiedz.status);
-                }
-            } catch (err) {
-                console.warn("Nie udało się wczytać zgloszenia.json:", err);
-            }
-
-            // Pobierz z backend'u (jeśli dostępny)
-            let daneZBackendu = [];
-            try {
-                const odpowiedz = await fetch("http://localhost:5000/listing");
-                if (odpowiedz.ok) {
-                    daneZBackendu = await odpowiedz.json();
-                    if (!Array.isArray(daneZBackendu)) {
-                        daneZBackendu = [];
-                    }
-                }
-            } catch (err) {
-                console.warn("⚠️ Backend niedostępny, używam lokalnych danych:", err);
-            }
-
-            // Połącz dane z wszystkich źródeł (bez duplikatów)
-            const wszystkieDane = [...daneLokalne, ...daneZPliku, ...daneZBackendu];
-            const unikalnyId = new Set();
-            zgloszenia = wszystkieDane.filter(item => {
-                const id = `${item.id || item.Id}`;
-                if (unikalnyId.has(id)) return false;
-                unikalnyId.add(id);
-                return true;
-            });
-            
-            console.log(`📊 Wczytane zgłoszenia: ${zgloszenia.length} (lokalne: ${daneLokalne.length}, plik: ${daneZPliku.length}, backend: ${daneZBackendu.length})`);
+            const dane = await window.api("listings");
+            if (numer !== numerOdswiezenia) return;
+            zgloszenia = dane;
             odswiez();
         } catch (error) {
+            if (numer !== numerOdswiezenia) return;
             console.error("Błąd ładowania ogłoszeń:", error);
             liczba.textContent = "Błąd wczytywania";
             lista.replaceChildren(
                 tekstElement(
                     "p",
                     "pusto",
-                    "Nie udało się wczytać zgłoszeń. Spróbuj przeładować stronę.",
+                    "Nie udało się wczytać zgłoszeń. Uruchom stronę przez backend (dotnet run) i przeładuj.",
                 ),
             );
         }

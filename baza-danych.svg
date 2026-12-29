@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1200" viewBox="0 0 1660 1200" role="img" aria-labelledby="title description">
+  <title id="title">Schemat bazy danych aplikacji ZGUBA</title>
+  <desc id="description">Diagram sześciu tabel aplikacji SQLite i ich relacji po migracji MoveAppDataToDatabase.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#526c8d"/>
+    </marker>
+    <style>
+      .bg { fill: #f4f7fb; }
+      .title { font: 700 34px 'Segoe UI', sans-serif; fill: #17283e; }
+      .subtitle { font: 16px 'Segoe UI', sans-serif; fill: #53677f; }
+      .card { fill: #fff; stroke: #d7e1ed; stroke-width: 2; }
+      .header { fill: #1d344e; }
+      .heading { font: 700 21px 'Segoe UI', sans-serif; fill: #fff; }
+      .heading-note { font: 14px 'Segoe UI', sans-serif; fill: #c9d9e8; }
+      .field { font: 16px Consolas, monospace; fill: #263d55; }
+      .type { font: 14px Consolas, monospace; fill: #718198; text-anchor: end; }
+      .key { font: 700 12px 'Segoe UI', sans-serif; fill: #32699f; }
+      .rule { stroke: #e8eef5; stroke-width: 1; }
+      .link { fill: none; stroke: #526c8d; stroke-width: 2.5; marker-end: url(#arrow); }
+      .relation { font: 600 14px 'Segoe UI', sans-serif; fill: #38536f; paint-order: stroke; stroke: #f4f7fb; stroke-width: 5; stroke-linejoin: round; }
+      .legend { font: 15px 'Segoe UI', sans-serif; fill: #415770; }
+      .legend-title { font: 700 17px 'Segoe UI', sans-serif; fill: #17283e; }
+    </style>
+  </defs>
+  <rect class="bg" width="1660" height="1200"/>
+  <text class="title" x="70" y="58">ZGUBA · schemat bazy danych</text>
+  <text class="subtitle" x="70" y="88">SQLite — tabele aplikacji i połączenia między nimi</text>
+
+  <!-- Relacje prowadzą od rekordu nadrzędnego do tabeli z kluczem obcym. -->
+  <path class="link" d="M230 486 V715"/>
+  <text class="relation" x="245" y="605">ustawienia · 1 : 0..1</text>
+  <path class="link" d="M390 390 H510 V545 H630"/>
+  <text class="relation" x="410" y="424">autor · 1 : N</text>
+  <path class="link" d="M795 450 V470"/>
+  <text class="relation" x="810" y="465">kategoria · 1 : N</text>
+  <path class="link" d="M150 486 V500 H50 V935 H70"/>
+  <text class="relation" x="62" y="915">archiwum · 1 : N</text>
+  <path class="link" d="M960 655 H1190"/>
+  <text class="relation" x="1000" y="645">zgłoszenie · 1 : N</text>
+  <path class="link" d="M390 260 H440 V155 H1090 V535 H1190"/>
+  <text class="relation" x="700" y="145">nadawca · 1 : N</text>
+  <path class="link" d="M390 292 H465 V180 H1110 V570 H1190"/>
+  <text class="relation" x="825" y="175">odbiorca · 1 : N</text>
+
+  <g transform="translate(70 210)">
+    <rect class="card" width="320" height="276" rx="12"/>
+    <path class="header" d="M12 0 H308 Q320 0 320 12 V60 H0 V12 Q0 0 12 0Z"/>
+    <text class="heading" x="20" y="27">Users</text>
+    <text class="heading-note" x="20" y="47">Użytkownicy</text>
+    <text class="key" x="16" y="84">PK</text><text class="field" x="64" y="84">Id</text><text class="type" x="305" y="84">INTEGER</text>
+    <path class="rule" d="M12 96 H308"/>
+    <text class="field" x="64" y="120">Email</text><text class="type" x="305" y="120">TEXT · UNIQUE</text>
+    <path class="rule" d="M12 132 H308"/>
+    <text class="field" x="64" y="156">PasswordHash</text><text class="type" x="305" y="156">TEXT</text>
+    <path class="rule" d="M12 168 H308"/>
+    <text class="field" x="64" y="192">FirstName</text><text class="type" x="305" y="192">TEXT</text>
+    <path class="rule" d="M12 204 H308"/>
+    <text class="field" x="64" y="228">LastName</text><text class="type" x="305" y="228">TEXT</text>
+    <path class="rule" d="M12 240 H308"/>
+    <text class="field" x="64" y="264">PhoneNumber</text><text class="type" x="305" y="264">TEXT ?</text>
+  </g>
+
+  <g transform="translate(630 210)">
+    <rect class="card" width="330" height="240" rx="12"/>
+    <path class="header" d="M12 0 H318 Q330 0 330 12 V60 H0 V12 Q0 0 12 0Z"/>
+    <text class="heading" x="20" y="27">Categories</text>
+    <text class="heading-note" x="20" y="47">Kategorie zgłoszeń</text>
+    <text class="key" x="16" y="84">PK</text><text class="field" x="64" y="84">Id</text><text class="type" x="315" y="84">INTEGER</text>
+    <path class="rule" d="M12 96 H318"/>
+    <text class="field" x="64" y="120">Name</text><text class="type" x="315" y="120">TEXT · UNIQUE</text>
+    <path class="rule" d="M12 132 H318"/>
+    <text class="field" x="64" y="156">Description</text><text class="type" x="315" y="156">TEXT ?</text>
+    <path class="rule" d="M12 168 H318"/>
+    <text class="field" x="64" y="192">Slug</text><text class="type" x="315" y="192">TEXT · UNIQUE</text>
+    <path class="rule" d="M12 204 H318"/>
+    <text class="field" x="64" y="228">IconName</text><text class="type" x="315" y="228">TEXT ?</text>
+  </g>
+
+  <g transform="translate(70 715)">
+    <rect class="card" width="320" height="168" rx="12"/>
+    <path class="header" d="M12 0 H308 Q320 0 320 12 V60 H0 V12 Q0 0 12 0Z"/>
+    <text class="heading" x="20" y="27">UserSettings</text>
+    <text class="heading-note" x="20" y="47">Ustawienia użytkownika</text>
+    <text class="key" x="16" y="84">PK FK</text><text class="field" x="64" y="84">UserId</text><text class="type" x="305" y="84">INTEGER</text>
+    <path class="rule" d="M12 96 H308"/>
+    <text class="field" x="64" y="120">Theme</text><text class="type" x="305" y="120">INTEGER</text>
+    <path class="rule" d="M12 132 H308"/>
+    <text class="field" x="64" y="156">Language</text><text class="type" x="305" y="156">TEXT</text>
+  </g>
+
+  <g transform="translate(630 470)">
+    <rect class="card" width="330" height="540" rx="12"/>
+    <path class="header" d="M12 0 H318 Q330 0 330 12 V60 H0 V12 Q0 0 12 0Z"/>
+    <text class="heading" x="20" y="27">Listings</text>
+    <text class="heading-note" x="20" y="47">Zgłoszenia</text>
+    <text class="key" x="16" y="82">PK</text><text class="field" x="64" y="82">Id</text><text class="type" x="315" y="82">INTEGER</text>
+    <path class="rule" d="M12 92 H318"/>
+    <text class="key" x="16" y="114">FK</text><text class="field" x="64" y="114">UserId</text><text class="type" x="315" y="114">INTEGER</text>
+    <path class="rule" d="M12 124 H318"/>
+    <text class="key" x="16" y="146">FK</text><text class="field" x="64" y="146">CategoryId</text><text class="type" x="315" y="146">INTEGER</text>
+    <path class="rule" d="M12 156 H318"/>
+    <text class="field" x="64" y="178">Title</text><text class="type" x="315" y="178">TEXT</text>
+    <path class="rule" d="M12 188 H318"/>
+    <text class="field" x="64" y="210">Description</text><text class="type" x="315" y="210">TEXT</text>
+    <path class="rule" d="M12 220 H318"/>
+    <text class="field" x="64" y="242">Type</text><text class="type" x="315" y="242">TEXT</text>
+    <path class="rule" d="M12 252 H318"/>
+    <text class="field" x="64" y="274">Status</text><text class="type" x="315" y="274">TEXT</text>
+    <path class="rule" d="M12 284 H318"/>
+    <text class="field" x="64" y="306">Latitude</text><text class="type" x="315" y="306">REAL</text>
+    <path class="rule" d="M12 316 H318"/>
+    <text class="field" x="64" y="338">Longitude</text><text class="type" x="315" y="338">REAL</text>
+    <path class="rule" d="M12 348 H318"/>
+    <text class="field" x="64" y="370">EventDate</text><text class="type" x="315" y="370">TEXT</text>
+    <path class="rule" d="M12 380 H318"/>
+    <text class="field" x="64" y="402">ExpiresAt</text><text class="type" x="315" y="402">TEXT</text>
+    <path class="rule" d="M12 412 H318"/>
+    <text class="field" x="64" y="434">CreatedAt</text><text class="type" x="315" y="434">TEXT</text>
+    <path class="rule" d="M12 444 H318"/>
+    <text class="field" x="64" y="466">EventCity</text><text class="type" x="315" y="466">TEXT ?</text>
+    <path class="rule" d="M12 476 H318"/>
+    <text class="field" x="64" y="498">Voivodeship</text><text class="type" x="315" y="498">TEXT ?</text>
+    <path class="rule" d="M12 508 H318"/>
+    <text class="field" x="64" y="530">ImportKey</text><text class="type" x="315" y="530">TEXT ?</text>
+  </g>
+
+  <g transform="translate(1190 445)">
+    <rect class="card" width="360" height="384" rx="12"/>
+    <path class="header" d="M12 0 H348 Q360 0 360 12 V60 H0 V12 Q0 0 12 0Z"/>
+    <text class="heading" x="20" y="27">Messages</text>
+    <text class="heading-note" x="20" y="47">Wiadomości</text>
+    <text class="key" x="16" y="84">PK</text><text class="field" x="64" y="84">Id</text><text class="type" x="345" y="84">INTEGER</text>
+    <path class="rule" d="M12 96 H348"/>
+    <text class="key" x="16" y="120">FK</text><text class="field" x="64" y="120">SenderId</text><text class="type" x="345" y="120">INTEGER</text>
+    <path class="rule" d="M12 132 H348"/>
+    <text class="key" x="16" y="156">FK</text><text class="field" x="64" y="156">ReceiverId</text><text class="type" x="345" y="156">INTEGER</text>
+    <path class="rule" d="M12 168 H348"/>
+    <text class="key" x="16" y="192">FK</text><text class="field" x="64" y="192">ListingId</text><text class="type" x="345" y="192">INTEGER</text>
+    <path class="rule" d="M12 204 H348"/>
+    <text class="field" x="64" y="228">Content</text><text class="type" x="345" y="228">TEXT</text>
+    <path class="rule" d="M12 240 H348"/>
+    <text class="field" x="64" y="264">SentAt</text><text class="type" x="345" y="264">TEXT</text>
+    <path class="rule" d="M12 276 H348"/>
+    <text class="field" x="64" y="300">ReadAt</text><text class="type" x="345" y="300">TEXT ?</text>
+    <path class="rule" d="M12 312 H348"/>
+    <text class="field" x="64" y="336">HiddenBySender</text><text class="type" x="345" y="336">INTEGER</text>
+    <path class="rule" d="M12 348 H348"/>
+    <text class="field" x="64" y="372">HiddenByReceiver</text><text class="type" x="345" y="372">INTEGER</text>
+  </g>
+
+  <g transform="translate(70 935)">
+    <rect class="card" width="320" height="240" rx="12"/>
+    <path class="header" d="M12 0 H308 Q320 0 320 12 V60 H0 V12 Q0 0 12 0Z"/>
+    <text class="heading" x="20" y="27">ArchivedChats</text>
+    <text class="heading-note" x="20" y="47">Archiwum starych rozmów</text>
+    <text class="key" x="16" y="84">PK</text><text class="field" x="64" y="84">Id</text><text class="type" x="305" y="84">INTEGER</text>
+    <path class="rule" d="M12 96 H308"/>
+    <text class="key" x="16" y="120">FK</text><text class="field" x="64" y="120">UserId</text><text class="type" x="305" y="120">INTEGER</text>
+    <path class="rule" d="M12 132 H308"/>
+    <text class="field" x="64" y="156">ImportKey</text><text class="type" x="305" y="156">TEXT</text>
+    <path class="rule" d="M12 168 H308"/>
+    <text class="field" x="64" y="192">Title</text><text class="type" x="305" y="192">TEXT</text>
+    <path class="rule" d="M12 204 H308"/>
+    <text class="field" x="64" y="228">MessagesJson</text><text class="type" x="305" y="228">TEXT</text>
+  </g>
+
+  <rect x="630" y="1023" width="920" height="152" rx="12" fill="#fff" stroke="#d7e1ed" stroke-width="2"/>
+  <text class="legend-title" x="654" y="1055">Legenda i informacje</text>
+  <text class="legend" x="654" y="1083">PK — klucz główny  ·  FK — klucz obcy  ·  ? — wartość opcjonalna  ·  1 : N — jeden do wielu</text>
+  <text class="legend" x="654" y="1110">Strzałka wskazuje tabelę zawierającą klucz obcy.</text>
+  <text class="legend" x="654" y="1137">Jeden użytkownik może mieć najwyżej jeden zestaw ustawień.</text>
+  <text class="legend" x="654" y="1164">Tabele techniczne EF (__EFMigrations*) nie są pokazane.</text>
+</svg>

@@ -1,73 +1,97 @@
+using System.Globalization;
+using System.Text.Json;
+
 public static class DbSeeder
 {
-    public static void Seed(AppDbContext db)
+    private const string DemoEmail = "demo@zguba.invalid";
+
+    private static readonly (string Slug, string Name, string? LegacyName)[] Categories =
+    [
+        ("zwierzeta", "Zwierzęta domowe", "Zwierzęta"),
+        ("zwierze", "Inne zwierzęta", null),
+        ("telefon", "Telefony i smartfony", "Telefony"),
+        ("torebka", "Torebki i plecaki", null),
+        ("plecak", "Plecaki i walizki", null),
+        ("portfel", "Portfele i portmonetki", "Portfele i dokumenty"),
+        ("rower", "Rowery i hulajnogi", null),
+        ("auto", "Pojazdy", null),
+        ("epapieros", "Papierosy elektroniczne", null),
+        ("rolki", "Rolki i łyżwy", null),
+        ("klucze", "Klucze", null),
+        ("dokument", "Dokumenty", null),
+        ("komputer", "Elektronika", null),
+        ("biuteria", "Biżuteria", null),
+        ("okulary", "Okulary", null),
+        ("ubrania", "Ubrania i obuwie", null),
+        ("akcesoria", "Akcesoria mody", null),
+        ("ksiazki", "Książki i czasopisma", null),
+        ("sport", "Artykuły sportowe", null),
+        ("instrument", "Instrument muzyczny", null),
+        ("inne", "Inne przedmioty", null),
+    ];
+
+    private sealed record Sample(
+        int Id, string Type, string Category, string Title, string Description,
+        double Latitude, double Longitude, string City, string? Voivodeship, string Date);
+
+    public static void Seed(AppDbContext db, string sampleFile)
     {
-        if (db.Users.Any()) return; // dane już są
+        SeedCategories(db);
 
-        var categories = new[]
-        {
-            new Category { Name = "Telefony", Description = "Smartfony i akcesoria" },
-            new Category { Name = "Portfele i dokumenty" },
-            new Category { Name = "Klucze" },
-            new Category { Name = "Zwierzęta" }
-        };
-        db.Categories.AddRange(categories);
+        // Stare konta przykładowe mają sztuczne skróty - nie da się na nie zalogować.
+        foreach (var user in db.Users.Where(u => u.PasswordHash.StartsWith("fake-hash")))
+            user.PasswordHash = "";
+        db.SaveChanges();
 
-        var jan = new User
-        {
-            Email = "jan@example.com",
-            PasswordHash = "fake-hash-1",
-            FirstName = "Jan",
-            LastName = "Kowalski",
-            PhoneNumber = "123456789",
-            Settings = new UserSettings { Theme = Theme.Dark, Language = "PL" }
-        };
-        var anna = new User
-        {
-            Email = "anna@example.com",
-            PasswordHash = "fake-hash-2",
-            FirstName = "Anna",
-            LastName = "Nowak",
-            Settings = new UserSettings()
-        };
-        db.Users.AddRange(jan, anna);
+        SeedSamples(db, sampleFile);
+    }
 
-        var listing1 = new Listing
+    private static void SeedCategories(AppDbContext db)
+    {
+        var existing = db.Categories.ToList();
+        foreach (var (slug, name, legacy) in Categories)
         {
-            User = jan,
-            Category = categories[0],
-            Title = "Zgubiłem iPhone'a",
-            Description = "Czarny iPhone w niebieskim etui, zgubiony w tramwaju.",
-            Type = ListingType.Lost,
-            Latitude = 50.2649,
-            Longitude = 19.0238,
-            EventDate = DateTime.UtcNow.AddDays(-2),
-            ExpiresAt = DateTime.UtcNow.AddDays(28),
-            EventCity = "Katowice"
-        };
-        var listing2 = new Listing
-        {
-            User = anna,
-            Category = categories[2],
-            Title = "Znaleziono klucze",
-            Description = "Pęk trzech kluczy z brelokiem w kształcie kota.",
-            Type = ListingType.Found,
-            Latitude = 50.2599,
-            Longitude = 19.0216,
-            EventDate = DateTime.UtcNow.AddDays(-1),
-            ExpiresAt = DateTime.UtcNow.AddDays(29),
-            EventCity = "Katowice"
-        };
-        db.Listings.AddRange(listing1, listing2);
+            var category = existing.FirstOrDefault(c => c.Slug == slug)
+                ?? existing.FirstOrDefault(c => c.Slug == null && (c.Name == name || c.Name == legacy));
+            if (category is null)
+            {
+                category = new Category();
+                db.Categories.Add(category);
+            }
+            category.Slug = slug;
+            category.Name = name;
+        }
+        db.SaveChanges();
+    }
 
-        db.Messages.Add(new Message
-        {
-            Sender = anna,
-            Receiver = jan,
-            Listing = listing1,
-            Content = "Cześć, chyba znalazłam twój telefon!"
-        });
+    private static void SeedSamples(AppDbContext db, string sampleFile)
+    {
+        if (db.Users.Any(u => u.Email == DemoEmail) || !File.Exists(sampleFile)) return;
 
+        var samples = JsonSerializer.Deserialize<List<Sample>>(
+            File.ReadAllText(sampleFile), JsonSerializerOptions.Web) ?? [];
+        var categories = db.Categories.Where(c => c.Slug != null).ToDictionary(c => c.Slug!);
+        var demo = new User { Email = DemoEmail, FirstName = "Przykład" };
+
+        foreach (var sample in samples)
+        {
+            demo.Listings.Add(new Listing
+            {
+                Category = categories.GetValueOrDefault(sample.Category) ?? categories["inne"],
+                Title = sample.Title,
+                Description = sample.Description,
+                Type = sample.Type == "znalezione" ? ListingType.Found : ListingType.Lost,
+                Latitude = sample.Latitude,
+                Longitude = sample.Longitude,
+                EventCity = sample.City,
+                Voivodeship = sample.Voivodeship,
+                EventDate = DateTime.Parse(sample.Date, CultureInfo.InvariantCulture),
+                ExpiresAt = DateTime.UtcNow.AddDays(30),
+                ImportKey = $"demo:{sample.Id}",
+            });
+        }
+
+        db.Users.Add(demo);
         db.SaveChanges();
     }
 }

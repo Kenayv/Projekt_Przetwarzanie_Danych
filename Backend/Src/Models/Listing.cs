@@ -31,5 +31,12 @@ public class Listing
     [MaxLength(100)]
     public string? EventCity { get; set; }
 
+    [MaxLength(50)]
+    public string? Voivodeship { get; set; }
+
+    // Zapobiega podwójnemu importowi tego samego zgłoszenia.
+    [MaxLength(200)]
+    public string? ImportKey { get; set; }
+
     public List<Message> Messages { get; set; } = new();
 }

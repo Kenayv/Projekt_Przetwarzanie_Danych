@@ -54,7 +54,6 @@ window.stworzFiltry = function ({ form, kategorie, znajdzKategorie, onChange }) 
     const komunikat = form.querySelector(".filtr-komunikat");
     let punkt = null;
     let numerZapytania = 0;
-    let czasochłonneWyszukiwanie = false;
 
     const norm = (t) =>
         String(t ?? "")
@@ -85,15 +84,15 @@ window.stworzFiltry = function ({ form, kategorie, znajdzKategorie, onChange }) 
         const { city, street } = form.elements;
         let nowyPunkt = null;
         komunikat.textContent = "";
-        czasochłonneWyszukiwanie = false;
 
         if (street.value.trim()) {
             if (!city.value.trim()) {
                 komunikat.textContent = "Podaj miasto, aby szukać po ulicy.";
+                punkt = null;
+                onChange();
                 return;
             }
 
-            czasochłonneWyszukiwanie = true;
             komunikat.textContent = "Wyszukiwanie ulicy...";
 
             try {
@@ -105,6 +104,7 @@ window.stworzFiltry = function ({ form, kategorie, znajdzKategorie, onChange }) 
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 
                 const dane = await res.json();
+                if (numer !== numerZapytania) return;
                 nowyPunkt = dane.features[0]?.geometry.coordinates ?? null;
                 
                 if (!nowyPunkt) {
@@ -113,6 +113,7 @@ window.stworzFiltry = function ({ form, kategorie, znajdzKategorie, onChange }) 
                     komunikat.textContent = "Ulica znaleziona!";
                 }
             } catch (error) {
+                if (numer !== numerZapytania) return;
                 console.error("Błąd geokodowania:", error);
                 komunikat.textContent = "Nie udało się wyszukać ulicy. Sprawdź połączenie.";
             }
@@ -126,6 +127,7 @@ window.stworzFiltry = function ({ form, kategorie, znajdzKategorie, onChange }) 
     // Debounce dla zmiany filtrów
     let debounceTimer;
     function debounceZastosuj() {
+        numerZapytania++;
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(zastosuj, 300);
     }
@@ -133,6 +135,8 @@ window.stworzFiltry = function ({ form, kategorie, znajdzKategorie, onChange }) 
     form.addEventListener("change", debounceZastosuj);
     form.addEventListener("submit", (e) => e.preventDefault());
     form.addEventListener("reset", () => {
+        numerZapytania++;
+        clearTimeout(debounceTimer);
         setTimeout(() => {
             punkt = null;
             komunikat.textContent = "";
@@ -180,7 +184,10 @@ window.stworzFiltry = function ({ form, kategorie, znajdzKategorie, onChange }) 
             }
 
             // Filtrowanie po odległości od ulicy
-            if (punkt && item.longitude && item.latitude) {
+            if (punkt) {
+                if (item.longitude == null || item.latitude == null ||
+                    item.longitude === "" || item.latitude === "" ||
+                    !Number.isFinite(Number(item.longitude)) || !Number.isFinite(Number(item.latitude))) return false;
                 const dist = odlegloscKm(punkt, item.longitude, item.latitude);
                 if (dist > Number(f.radius.value)) return false;
             }

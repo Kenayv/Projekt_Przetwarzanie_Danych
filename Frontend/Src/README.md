@@ -1,19 +1,22 @@
 # Projekt_Przetwarzanie_Danych
 
-## Uruchomienie mapy
+## Uruchomienie
 
-Skopiuj `mapbox.example.js` do `mapbox.local.js` i wpisz w nim publiczny
-token Mapbox (`pk.`), ograniczony do odpowiednich adresów URL. Nie używaj
-tokenu sekretnego: kod strony jest widoczny w przeglądarce. Plik lokalny jest
-ignorowany przez Git.
+Instrukcja krok po kroku: [URUCHOMIENIE.txt](URUCHOMIENIE.txt). W skrócie:
+utwórz `mapbox.local.js` z publicznym tokenem (`pk.`), a następnie z katalogu
+`Backend\Src` uruchom `dotnet run` i otwórz `http://127.0.0.1:8000/mapa.html`.
 
-Uruchom serwer plików statycznych w PowerShell z katalogu `Frontend\Src`:
+## Gdzie są dane
 
-```powershell
-python -m http.server 8000 --bind 127.0.0.1
-```
+Wszystko zapisuje backend w bazie SQLite (`Database\app.db`):
 
-Następnie otwórz `http://127.0.0.1:8000/mapa.html`. Mapa pobiera logikę z
-`mapa.js`, a przykładowe zgłoszenia z `zgloszenia.json`. Dane są demonstracyjne
-i trzeba edytować je ręcznie. Do mapy potrzebne jest połączenie z internetem
-oraz działający token Mapbox.
+- konta i hasła (skróty), sesja w ciasteczku `HttpOnly`,
+- zgłoszenia (usunięcie oznacza status `Closed`),
+- wiadomości i stan przeczytania (usunięcie rozmowy ukrywa ją tylko usuwającemu),
+- ustawienia konta (motyw).
+
+`localStorage` służy już tylko do jednorazowego importu starych danych.
+
+Dodawanie zgłoszeń i pisanie wiadomości wymaga logowania. Do przykładowych
+zgłoszeń nie można wysyłać wiadomości. Aby dodać zgłoszenie w wybranym punkcie,
+kliknij go szybko dwa razy prawym przyciskiem myszy.

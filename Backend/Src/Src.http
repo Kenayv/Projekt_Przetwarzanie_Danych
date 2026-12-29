@@ -1,13 +1,84 @@
-@Src_HostAddress = http://localhost:5054
+@host = http://127.0.0.1:8000
 
-GET {{Src_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
-
-
-
-GET {{Src_HostAddress}}/Listing/
-Accept: application/json
+GET {{host}}/api/listings
 
 ###
+POST {{host}}/api/auth/register
+Content-Type: application/json
+X-Requested-With: zguba
+
+{ "email": "test@example.com", "password": "testowehaslo" }
+
+###
+POST {{host}}/api/auth/login
+Content-Type: application/json
+X-Requested-With: zguba
+
+{ "email": "test@example.com", "password": "testowehaslo" }
+
+###
+GET {{host}}/api/auth/me
+
+###
+POST {{host}}/api/listings
+Content-Type: application/json
+X-Requested-With: zguba
+
+{ "type": "zgubione", "category": "klucze", "title": "Klucze", "description": "Z brelokiem", "date": "2026-01-01T12:00", "city": "Katowice", "latitude": 50.26, "longitude": 19.02 }
+
+###
+PUT {{host}}/api/listings/1
+Content-Type: application/json
+X-Requested-With: zguba
+
+{ "type": "znalezione", "category": "klucze", "title": "Klucze", "description": "Z brelokiem", "date": "2026-01-01", "city": "Katowice", "latitude": 50.26, "longitude": 19.02 }
+
+###
+DELETE {{host}}/api/listings/1
+X-Requested-With: zguba
+
+###
+GET {{host}}/api/messages
+
+###
+POST {{host}}/api/messages/1/1
+Content-Type: application/json
+X-Requested-With: zguba
+
+{ "content": "Dzień dobry" }
+
+###
+GET {{host}}/api/messages/1/1
+
+###
+POST {{host}}/api/messages/1/1/read
+X-Requested-With: zguba
+
+###
+DELETE {{host}}/api/messages/1/1
+X-Requested-With: zguba
+
+###
+PUT {{host}}/api/settings
+Content-Type: application/json
+X-Requested-With: zguba
+
+{ "theme": "dark" }
+
+###
+POST {{host}}/api/import
+Content-Type: application/json
+X-Requested-With: zguba
+
+{ "listings": [], "chats": [] }
+
+###
+GET {{host}}/api/archive
+
+###
+DELETE {{host}}/api/archive/1
+X-Requested-With: zguba
+
+###
+POST {{host}}/api/auth/logout
+X-Requested-With: zguba
